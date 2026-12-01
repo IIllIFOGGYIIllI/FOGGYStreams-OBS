@@ -49,3 +49,7 @@ Uses the game-roster index that previously returned 512 links. Each link is chec
 ## WWE 3.4 — True Preview / Program Separation
 
 The right monitor previews the selected draft through tab-local session storage. The left monitor shows only published overlay state, not an OBS video feed. Take Cue To Air publishes the complete prepared snapshot. Empty/invalid cues remain clear, and demo data is excluded from both monitors. Clear Program does not affect the draft or preview. OBS URLs remain unchanged.
+
+## GTA VI 2.0 — Vice City Broadcast Studio
+
+All seven full-screen scenes have independent text settings, with editable shared branding and labels, a dedicated draft preview, published overlay monitor, theme palettes, custom HTTPS background, global and per-scene title settings, visibility toggles, starting countdown and clock settings, live widgets, and settings backup. Existing OBS URLs, local storage key and scene collection remain compatible. OBS dock/source synchronisation still needs a real OBS test. WWE source files are unchanged.
