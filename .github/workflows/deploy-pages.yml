@@ -26,6 +26,8 @@ jobs:
           node tests/gta-check.cjs
           node --check sw.js
           node tests/obs-sync-check.cjs
+          node --check wwe-2k26/obs-sync.js
+          node tests/wwe-sync-check.cjs
           node --check wwe-2k26/arena.js
           node --check wwe-2k26/production.js
           node --check wwe-2k26/tv.js
