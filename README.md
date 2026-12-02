@@ -53,3 +53,7 @@ The right monitor previews the selected draft through tab-local session storage.
 ## GTA VI 2.0 — Vice City Broadcast Studio
 
 All seven full-screen scenes have independent text settings, with editable shared branding and labels, a dedicated draft preview, published overlay monitor, theme palettes, custom HTTPS background, global and per-scene title settings, visibility toggles, starting countdown and clock settings, live widgets, and settings backup. Existing OBS URLs, local storage key and scene collection remain compatible. OBS dock/source synchronisation still needs a real OBS test. WWE source files are unchanged.
+
+## GTA VI 2.1 — OBS Direct Synchronisation
+
+Use OBS Studio's built-in WebSocket server (Tools → WebSocket Server Settings) with authentication enabled. In Opera GX, open the studio's OBS Setup & Backup tab and connect using the local port and password. No external relay, additional software or paid hosting is used. Saved settings are sent via the obs-browser emit_event vendor request; draft settings remain local. The controller reconnects while the page is open and re-sends published state every two seconds so newly activated sources receive it. The password is memory-only. Existing browser source URLs remain compatible; refresh stale v2.0 sources once after deploying. Confirm the cyan test message in OBS; a vendor acknowledgement alone cannot confirm visual output.
