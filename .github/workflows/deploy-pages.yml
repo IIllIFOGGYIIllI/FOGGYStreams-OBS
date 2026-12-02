@@ -24,6 +24,7 @@ jobs:
           python3 tests/check.py
           node --check /tmp/gta-vi-overlay.js
           node tests/gta-check.cjs
+          node --check sw.js
           node tests/obs-sync-check.cjs
           node --check wwe-2k26/arena.js
           node --check wwe-2k26/production.js
@@ -33,7 +34,7 @@ jobs:
       - name: Stage Website
         run: |
           mkdir -p dist
-          cp index.html dist/
+          cp index.html manifest.webmanifest sw.js dist/
           cp -R assets gta-vi wwe-2k26 downloads dist/
           touch dist/.nojekyll
           test -s dist/gta-vi/index.html
