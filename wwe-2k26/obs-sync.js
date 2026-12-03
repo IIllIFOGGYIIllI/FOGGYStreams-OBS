@@ -23,4 +23,4 @@ function wweOBSBridge({status,onReady,onSent,getState,WebSocketImpl=WebSocket,ti
  return {connect,disconnect,send,request,isReady:()=>ready&&!failed,isEnabled:()=>enabled};
 }
 
-function wweSourceURL(raw){try{const u=new URL(raw);if(u.origin!=="https://iillifoggyiilli.github.io"||!/^\/FOGGYStreams-OBS\/wwe-2k26\/(?:index\.html)?$/.test(u.pathname)||!u.searchParams.has("scene")||["control","preview"].includes(u.searchParams.get("scene")))return null;u.searchParams.set("v","4.2.1");return u.href}catch{return null}}
+function wweSourceURL(raw){try{const u=new URL(raw);if(u.origin!=="https://iillifoggyiilli.github.io"||!/^\/FOGGYStreams-OBS\/wwe-2k26\/(?:index\.html)?$/.test(u.pathname)||!u.searchParams.has("scene")||["control","preview"].includes(u.searchParams.get("scene")))return null;u.searchParams.set("v","4.2.2");return u.href}catch{return null}}
