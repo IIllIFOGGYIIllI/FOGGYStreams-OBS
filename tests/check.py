@@ -21,7 +21,7 @@ for s in sources.values():
 print('Overlay pack validation passed')
 
 # WWE 2K26 pack and hub
-w = (root/'wwe-2k26/arena.js').read_text()
+w = (root/'wwe-2k26/arena.js').read_text() + (root/'wwe-2k26/scenes.js').read_text()
 assert 'Date.now()+600000' in w
 assert 'brb:["Taking A Break","Be Right","Back","The Action Will Resume Shortly",""]' in w
 assert all(x in w for x in ('match-card','match-result','championship'))

@@ -1,5 +1,6 @@
 "use strict";
 const ROSTER_SEED={
+  "John Cena": "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/08/John_Cena_Profile.png",
   "Roman Reigns": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Roman_Reigns_PROFILE.png",
   "Cody Rhodes": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/06/CODY_RHODES_PROFILE.png",
   "Gunther": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/02/GUNTHER_07122025gd_0142_Profile.png",
@@ -26,5 +27,39 @@ function rosterName(value,custom={}){const k=rosterKey(value);const all=[...new 
 function lookupPortrait(lib,name){const k=rosterKey(name);return lib[name]||Object.entries(lib).find(([n])=>rosterKey(n)===k)?.[1]||""}
 function rosterPortraitCandidates(value,custom={}){const n=rosterName(value,custom);return [...new Set([lookupPortrait(custom,n),lookupPortrait(ROSTER_SEED,n),lookupPortrait(ROSTER_GENERATED,n)].filter(x=>typeof x==="string"&&/^https:\/\//i.test(x)))]}
 function rosterPortrait(value,custom={}){return rosterPortraitCandidates(value,custom)[0]||""}
-function portraitError(img){let a=[];try{a=JSON.parse(img.dataset.candidates||"[]")}catch{};const n=a.shift();if(n){img.dataset.candidates=JSON.stringify(a);img.src=n;return}img.hidden=true;img.dispatchEvent(new Event("portraitmissing"))}
-function portraitAttributes(value,custom={},override=""){return [...new Set([override,...rosterPortraitCandidates(value,custom)].filter(x=>typeof x==="string"&&/^https:\/\//i.test(x)))]}
+// These source PNGs have been checked against their WWE roster derivatives.
+const ORIGINAL_PORTRAITS = new Set([
+  "Roman Reigns", "Cody Rhodes", "Gunther", "Seth Rollins", "Randy Orton",
+  "Liv Morgan", "IYO SKY", "CM Punk", "Chad Gable", "Rey Fenix", "Penta"
+]);
+
+function portraitError(img) {
+  let next = [];
+  try { next = JSON.parse(img.dataset.candidates || "[]"); } catch {}
+  if (Array.isArray(next) && next.length) {
+    const source = next.shift();
+    img.dataset.candidates = JSON.stringify(next);
+    img.src = source;
+    return;
+  }
+  img.hidden = true;
+  img.dispatchEvent(new Event("portraitmissing"));
+}
+
+function portraitAttributes(value, custom = {}, override = "", broadcast = false) {
+  const candidates = rosterPortraitCandidates(value, custom);
+  const name = rosterName(value, custom);
+  const derivative = ROSTER_SEED[name];
+  if (broadcast && (ORIGINAL_PORTRAITS.has(name) || name === "John Cena" || name === "Jeff Hardy")) {
+    const index = candidates.indexOf(derivative);
+    if (index >= 0) {
+      const original = ORIGINAL_PORTRAITS.has(name)
+        ? derivative.replace("/styles/talent_champion_lg/public/", "/")
+        : derivative.replace("/talent_champion_lg/", "/talent_champion_xl/");
+      candidates.splice(index, 0, original);
+    }
+  }
+  return [...new Set([override, ...candidates].filter(url =>
+    typeof url === "string" && /^https:\/\//i.test(url)
+  ))];
+}
