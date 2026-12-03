@@ -33,6 +33,7 @@ jobs:
           node --check wwe-2k26/tv.js
           node --check wwe-2k26/roster.js
           node tests/tv-check.cjs
+          for file in wwe-2k26/review/*.js; do node --check "$file"; done
       - name: Stage Website
         run: |
           mkdir -p dist
@@ -53,6 +54,11 @@ jobs:
       - name: Index And Verify Entire Roster
         timeout-minutes: 20
         run: python3 scripts/build-roster.py
+      - name: Copy Verified Roster Into Isolated Rehearsal
+        run: |
+          cp dist/wwe-2k26/roster-generated.js dist/wwe-2k26/review/roster-generated.js
+          cp dist/wwe-2k26/roster-coverage.json dist/wwe-2k26/review/roster-coverage.json
+          test -s dist/wwe-2k26/review/rehearsal.html
       - uses: actions/configure-pages@v5
       - name: Upload Fresh Pages Artifact
         uses: actions/upload-pages-artifact@v3
