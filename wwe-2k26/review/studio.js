@@ -1,6 +1,6 @@
 const select=document.querySelector("#scene"), screen=document.querySelector("#screen");
 for(const [key,label] of Object.entries(catalog))select.add(new Option(label,key));
-for(const key of ["match-card","entrance","intro","statistics","replay","transition","elimination","tournament"]){
+for(const key of ["match-card","intro","statistics","replay","transition","elimination","tournament"]){
  const b=document.createElement("button");b.textContent=catalog[key];b.dataset.scene=key;b.onclick=()=>{select.value=key;play()};document.querySelector("#cues").append(b);
 }
 function play(){

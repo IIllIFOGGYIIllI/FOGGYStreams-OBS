@@ -1,5 +1,5 @@
 "use strict";
-const deskScenes = {entrance:"Superstar Entrance", replay:"Replay", transition:"Broadcast Wipe", statistics:"Match Statistics"};
+const deskScenes = {replay:"Replay", transition:"Broadcast Wipe", statistics:"Match Statistics"};
 const rehearsal = location.pathname.endsWith("/rehearsal.html");
 function sampleShow(){
  const names=["John Cena","Jeff Hardy","Cody Rhodes","Gunther","The Miz","Randy Orton","CM Punk","Roman Reigns"];
@@ -15,7 +15,6 @@ function deskGraphic(g,p,style,L,e,photo){
  const mark='<img class="desk-mark" src="'+RINGSIDE_MARK+'" alt="">';
  if(g==="transition")return '<div class="desk-wipe" '+style+'><div><img src="'+RINGSIDE_LOGO+'" alt="'+e(p.event)+'"></div></div>';
  if(g==="replay")return '<div class="desk-replay" '+style+'>'+mark+e(L("Replay"))+'</div>';
- if(g==="entrance")return '<div class="desk-entrance" '+style+'>'+mark+'<div><small>'+e(m.strap||L("Making The Entrance"))+'</small><strong>'+e(subject.hidden?L("Mystery Superstar"):subject.name)+'</strong><span>'+e(m.title||p.event)+'</span></div>'+(!subject.hidden?photo(subject):"")+'</div>';
  if(g==="statistics")return '<div class="desk-stat" '+style+'><header>'+mark+'<div><small>'+e(p.event)+'</small><strong>'+e(L("Match Statistics"))+'</strong></div></header><h2>'+e(m.headline||m.type)+'</h2><section>'+[[L("Entrants"),people.length],[L("Active"),people.filter(x=>!x.eliminated).length],[L("Eliminated"),people.filter(x=>x.eliminated).length]].map(([name,value])=>'<div><b>'+value+'</b><span>'+e(name)+'</span></div>').join("")+'</section><footer>'+e(m.winner?m.winner+" • "+(m.method||L("Winner")):m.format||"")+'</footer></div>';
 }
 if(!rehearsal && !location.search && "serviceWorker" in navigator && location.protocol==="https:")navigator.serviceWorker.register("wwe-sw.js").catch(err=>console.warn("Offline director unavailable",err.message));

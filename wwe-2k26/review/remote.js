@@ -1,7 +1,7 @@
 "use strict";
 // Manual WebRTC signalling keeps the pairing exchange between the two operators.
 function setupRemote(panel,onCommand){
- const actions={entrance:"Introduce Selected Entrant",statistics:"Match Statistics",replay:"Replay Graphic",transition:"Wipe",clear:"Clear Program"};
+ const actions={statistics:"Match Statistics",replay:"Replay Graphic",transition:"Wipe",clear:"Clear Program"};
  panel.innerHTML='<summary>Pair Remote Controls</summary><p>On the director PC, create an offer and copy it to your phone. On the phone, enter the offer and create an answer. Enter the answer on the director PC to pair. Share pairing text privately. Both devices need a direct network path.</p><button data-action="offer">Create Director Offer</button><label>Received Pairing Text<textarea rows="2" data-input></textarea></label><button data-action="answer">Create Phone Answer</button><button data-action="finish">Complete Pairing On PC</button><label>Your Pairing Text<textarea readonly rows="2" data-output></textarea></label><p role="status"></p><div data-buttons></div><button data-action="close">Disconnect Remote</button>';
  const find=s=>panel.querySelector(s),message=s=>find('[role=status]').textContent=s;
  let peer=null,channel=null;
