@@ -8,10 +8,10 @@ function tvGraphic(mode,s,frame,e){
  let theme=ringsideTheme(p,s)?"Ringside Live":themes[p.theme]?p.theme:((p.event||s.event||"").toLowerCase().includes("night of champions")?"Night Of Champions":p.theme||"PLE");let [ac,bg,hi]=themes[theme]||themes.PLE;
  if(mode==="royal-rumble"&&!ringsideTheme(p,s)){[ac,bg,hi]=themes["Royal Rumble"];theme="Royal Rumble";}
  const c=p.custom||{},L=k=>customText(c,k);ac=customColor(c.colors?.accent,ac);bg=customColor(c.colors?.background,bg);hi=customColor(c.colors?.highlight,hi);const event=p.event||s.event||"WWE 2K26",roster={...TV_ROSTER,...(p.roster||{})};
- const safe=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return ""}};
+ const safe=u=>{if(typeof u==="string"&&/^(?:\.\.\/)?assets\/roster\/[a-z0-9][a-z0-9._-]*\.(?:png|jpe?g|webp|avif|gif)$/i.test(u))return u;try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return ""}};
  const pic=x=>x?.hidden?"":safe(x?.image||rosterPortrait(x?.name,p.roster||{}));
  const silhouette='<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M150 18C108 18 92 59 95 102L106 156 65 173Q17 202 10 398H290Q283 202 235 173L194 156 205 102C208 59 192 18 150 18Z" fill="#0a0b0e" stroke="#ffffff38" stroke-width="2"/></svg>';
- const photo=(x,alt="")=>{if(!x||x.hidden)return "";const a=portraitAttributes(x.name,p.roster||{},x.image,true).map(safe).filter(Boolean);return a.length?'<img src="'+e(a[0])+'" alt="'+e(alt)+'" referrerpolicy="no-referrer" data-candidates="'+e(JSON.stringify(a.slice(1)))+'" onerror="portraitError(this)">':""};
+ const photo=(x,alt="")=>{if(!x||x.hidden)return "";const a=portraitAttributes(x.name,p.roster||{},x.image,true).map(safe).filter(Boolean);return a.length?'<img src="'+e(a[0])+'" alt="'+e(alt)+'" data-candidates="'+e(JSON.stringify(a.slice(1)))+'" onerror="portraitError(this)">':""};
  const person=(x,cl="")=>{const name=x?.hidden?L("Mystery Superstar"):x?.name==="TBD"?L("TBD"):x?.name||L("TBD");return '<div class="tv-person '+cl+'"><div class="tv-figure">'+silhouette+photo(x)+(x?.hidden?'<b class="tv-question">?</b>':"")+'</div><div class="tv-name">'+e(name)+'</div></div>'};
  const style='style="--tv-a:'+ac+';--tv-bg:'+bg+';--tv-hi:'+hi+'"';
  const rl=theme===RINGSIDE_THEME;

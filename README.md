@@ -66,6 +66,6 @@ Ringside Live tournament brackets support **4 or 8 entrants**. Entrant order det
 For a clean broadcast, use Preview before taking graphics to Program, publish the event rundown and tournament bracket between matches, take each match card to air before gameplay, and use **Return To Gameplay** to clear the graphic. Keep the Program Output and OBS preview monitors visible while producing.
 
 
-## Artwork Reliability Update — Ringside Live 4.2.5
+## Self-Hosted WWE 2K26 Artwork — Ringside Live 4.3.0
 
-The WWE 2K26 roster index stores ordered portrait fallback URLs instead of a single image per Superstar. It prefers game-roster artwork, then tries matching WWE.com profile images and project seed portraits. The Tournament picker no longer forces a no-referrer policy, so browser requests retain the default cross-origin referrer behaviour. The browser advances to the next candidate if an image fails. WWE.com profile images remain fallbacks and may not match the exact in-game attire.
+Built-in Superstar portraits are now downloaded during deployment and stored in the site's own `wwe-2k26/assets/roster/` folder. The published roster manifest contains local asset paths rather than external image URLs, so the control room and broadcast graphics do not depend on WWE or third-party image servers during use. The build reuses a private GitHub Actions image cache and reports the exact number of locally hosted portraits and their total size. Custom artwork URLs remain supported as manual overrides. WWE and game artwork remains the property of its respective owners.

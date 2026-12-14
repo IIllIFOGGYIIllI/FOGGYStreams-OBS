@@ -56,8 +56,9 @@ jobs:
         run: python3 scripts/build-roster.py
       - name: Copy Verified Roster Into Isolated Rehearsal
         run: |
-          cp dist/wwe-2k26/roster-generated.js dist/wwe-2k26/review/roster-generated.js
+          sed 's|"assets/roster/|"../assets/roster/|g' dist/wwe-2k26/roster-generated.js > dist/wwe-2k26/review/roster-generated.js
           cp dist/wwe-2k26/roster-coverage.json dist/wwe-2k26/review/roster-coverage.json
+          test -d dist/wwe-2k26/assets/roster
           test -s dist/wwe-2k26/review/rehearsal.html
       - uses: actions/configure-pages@v5
       - name: Upload Fresh Pages Artifact
