@@ -14,4 +14,5 @@ const fallbackSources=vm.runInContext("portraitAttributes('AJ Styles', {'AJ Styl
 const retry=vm.runInContext("(()=>{const img={dataset:{candidates:'[\"https://images.test/fallback.png\"]'},src:'',hidden:false,dispatchEvent(){}};portraitError(img);return img.src})()",ctx);assert.equal(retry,"https://images.test/fallback.png");
 assert.ok(!fs.readFileSync("wwe-2k26/tv.js","utf8").includes('referrerpolicy="no-referrer"'));
 assert.ok(!fs.readFileSync("wwe-2k26/roster.js","utf8").includes('referrerPolicy="no-referrer"'));
+assert.ok(!fs.readFileSync("wwe-2k26/production.js","utf8").includes('referrerPolicy="no-referrer"'));
 console.log("Ordered artwork fallbacks and browser-default referrer policy passed");
