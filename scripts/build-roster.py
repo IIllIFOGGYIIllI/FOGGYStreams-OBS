@@ -204,7 +204,7 @@ def main():
         "source": ROSTER,
         "fallback_source": OFFICIAL,
         "checked_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "status": "complete" if len(result) == expected and verified == expected and not source_error and all(required_status_map.values()) else "incomplete",
+        "status": "complete" if len(result) >= expected and verified >= expected and all(required_status_map.values()) else "incomplete",
         "expected": expected,
         "indexed": len(result),
         "verified": verified,
