@@ -2,7 +2,7 @@
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin, urlparse
-import re, json, datetime
+import re, json, datetime, hashlib, shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -164,22 +164,39 @@ def official_portraits(roster_names):
         profiles = list(pool.map(fetch_profile, targets))
     return {name: urls for name, urls in profiles if urls}
 
-def valid_image(url):
-    try:
-        req = Request(url, headers={
-            "User-Agent": "Mozilla/5.0 (compatible; FOGGYStreams roster verification)",
-            "Accept": "image/*",
-            "Range": "bytes=0-4095"
-        })
-        with urlopen(req, timeout=8) as response:
-            content_type = response.headers.get("Content-Type", "").lower()
-            head = response.read(4096)
-            return content_type.startswith("image/") and (
-                head.startswith((b"\x89PNG", b"\xff\xd8\xff", b"RIFF", b"GIF8"))
-                or b"ftypavif" in head[:32] or b"ftypavis" in head[:32]
-            )
-    except Exception:
-        return False
+MAX_IMAGE_BYTES = 4 * 1024 * 1024
+
+def image_extension(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return "gif"
+    if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "webp"
+    if b"ftypavif" in data[:64] or b"ftypavis" in data[:64]:
+        return "avif"
+    return ""
+
+def download_image(url):
+    req = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; FOGGYStreams local roster asset builder)",
+        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+    })
+    with urlopen(req, timeout=20) as response:
+        data = response.read(MAX_IMAGE_BYTES + 1)
+    if not data or len(data) > MAX_IMAGE_BYTES:
+        raise ValueError("Image is empty or exceeds the 4 MB asset limit")
+    ext = image_extension(data[:64])
+    if not ext:
+        raise ValueError("The response was not a supported image file")
+    return ext, data
+
+def local_filename(name, ext):
+    slug = re.sub(r"[^a-z0-9]+", "-", roster_key(name)).strip("-")[:48] or "superstar"
+    digest = hashlib.sha1(name.encode("utf-8")).hexdigest()[:8]
+    return f"{slug}-{digest}.{ext}"
 
 def roster_key(value):
     import unicodedata
@@ -198,10 +215,20 @@ def as_urls(value):
 def main():
     seed = json.loads(Path("wwe-2k26/roster-seed.json").read_text(encoding="utf-8"))
     cache = Path(".roster-cache/index.json")
+    image_cache_path = Path(".roster-cache/image-manifest.json")
+    image_cache_dir = Path(".roster-cache/images")
+    image_cache_dir.mkdir(parents=True, exist_ok=True)
+
     try:
         prior = json.loads(cache.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         prior = {}
+    try:
+        image_cache = json.loads(image_cache_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        image_cache = {}
+    if not isinstance(image_cache, dict):
+        image_cache = {}
 
     result = {}
     expected = prior.get("expected", 512)
@@ -222,6 +249,10 @@ def main():
         result = {name: as_urls(urls) for name, urls in prior.get("links", {}).items()}
         expected = prior.get("expected", 512)
 
+    # Seed links are build-time sources only; the published site receives local files.
+    for name, url in seed.items():
+        result.setdefault(name, as_urls(url))
+
     official = {}
     official_error = ""
     try:
@@ -234,7 +265,7 @@ def main():
     official_by_key = {roster_key(name): name for name in official}
     seed_by_key = {roster_key(name): name for name in seed}
 
-    def check(item):
+    def localize(item):
         name, source_urls = item
         candidates = list(as_urls(source_urls))
         official_name = official_by_key.get(roster_key(name))
@@ -242,49 +273,84 @@ def main():
             candidates.extend(as_urls(official[official_name]))
         seed_name = seed_by_key.get(roster_key(name))
         if seed_name:
-            candidates.append(seed[seed_name])
+            candidates.extend(as_urls(seed[seed_name]))
         candidates = list(dict.fromkeys(candidates))
-        verified_urls = [url for url in candidates if valid_image(url)]
-        return name, verified_urls or candidates, bool(verified_urls)
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        checked = list(pool.map(check, result.items()))
+        # Reuse previously downloaded artwork even when its source URL has changed.
+        cached = image_cache.get(name, {})
+        cached_file = cached.get("file") if isinstance(cached, dict) else None
+        if isinstance(cached_file, str) and Path(cached_file).name == cached_file:
+            path = image_cache_dir / cached_file
+            try:
+                header = path.read_bytes()[:64]
+                if image_extension(header):
+                    return name, cached.get("source", ""), cached_file, path.stat().st_size
+            except OSError:
+                pass
 
-    verified = sum(ok for name, urls, ok in checked)
-    manifest = {name: urls for name, urls, ok in checked if urls}
-    missing = [name for name, urls, ok in checked if not ok]
+        for url in candidates:
+            try:
+                ext, data = download_image(url)
+                filename = local_filename(name, ext)
+                path = image_cache_dir / filename
+                path.write_bytes(data)
+                return name, url, filename, len(data)
+            except Exception:
+                continue
+        return name, "", "", 0
 
-    required = ["The Miz", "Jeff Hardy", "Chad Gable", "Rey Fenix", "Penta", "Drew McIntyre"]
-    def required_status(name):
-        candidates = []
-        official_name = official_by_key.get(roster_key(name))
-        if official_name:
-            candidates.extend(as_urls(official[official_name]))
-        if name in seed:
-            candidates.append(seed[name])
-        return any(valid_image(url) for url in dict.fromkeys(candidates))
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        required_results = list(pool.map(required_status, required))
-    required_status_map = dict(zip(required, required_results))
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        checked = list(pool.map(localize, result.items()))
+
+    target = Path("dist/wwe-2k26")
+    target.mkdir(parents=True, exist_ok=True)
+    local_assets = target / "assets" / "roster"
+    local_assets.mkdir(parents=True, exist_ok=True)
+
+    manifest = {}
+    next_cache = dict(image_cache)
+    missing = []
+    local_bytes = 0
+    for name, source_url, filename, size in checked:
+        if not filename:
+            missing.append(name)
+            continue
+        source_path = image_cache_dir / filename
+        if not source_path.is_file():
+            missing.append(name)
+            continue
+        shutil.copy2(source_path, local_assets / filename)
+        manifest[name] = "assets/roster/" + filename
+        next_cache[name] = {"source": source_url, "file": filename}
+        local_bytes += size
+
+    required = [
+        "Bron Breakker", "Randy Orton", "Oba Femi", "LA Knight",
+        "Jacob Fatu", "Cody Rhodes", "Gunther", "Seth Rollins"
+    ]
+    required_status_map = {name: name in manifest for name in required}
+    localized = len(manifest)
 
     report = {
         "source": ROSTER,
         "fallback_source": OFFICIAL,
         "checked_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "status": "complete" if len(result) >= expected and verified >= expected and all(required_status_map.values()) else "incomplete",
+        "status": "complete" if len(result) >= expected and localized >= expected and all(required_status_map.values()) else "incomplete",
+        "hosting": "self-hosted",
         "expected": expected,
         "indexed": len(result),
-        "verified": verified,
+        "verified": localized,
+        "localized": localized,
+        "asset_bytes": local_bytes,
+        "asset_megabytes": round(local_bytes / (1024 * 1024), 2),
         "missing": missing,
         "official_fallback_indexed": len(official),
         "required_portraits": required_status_map,
         "source_error": source_error,
         "official_fallback_error": official_error,
-        "note": "Each Superstar has an ordered list of verified portrait URLs. The browser tries the next source automatically if an image fails. WWE.com profile images are a fallback and may not match the exact in-game attire."
+        "note": "Built-in roster portraits are downloaded at deploy time and served from this site's own assets/roster folder. The control room does not request built-in portraits from external image servers. Source rights remain with their respective owners."
     }
 
-    target = Path("dist/wwe-2k26")
-    target.mkdir(parents=True, exist_ok=True)
     (target / "roster-generated.js").write_text(
         "const GENERATED_ROSTER = " + json.dumps(manifest, ensure_ascii=False) + ";\n"
         "const GENERATED_COVERAGE = " + json.dumps(report, ensure_ascii=False) + ";\n",
@@ -293,28 +359,35 @@ def main():
     (target / "roster-coverage.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(
         json.dumps({"expected": expected, "links": result}, ensure_ascii=False),
         encoding="utf-8"
     )
+    image_cache_path.write_text(
+        json.dumps(next_cache, ensure_ascii=False), encoding="utf-8"
+    )
 
     print(
-        f"ROSTER COVERAGE: {verified}/{expected} verified, {len(result)} indexed, "
-        f"{len(missing)} unverified, {len(official)} official fallback portraits."
+        f"ROSTER COVERAGE: {localized}/{expected} locally hosted, "
+        f"{len(missing)} missing, {local_bytes / (1024 * 1024):.2f} MB of local artwork."
     )
     if report["status"] != "complete":
-        print("::warning::Full artwork coverage is not verified; see roster-coverage.json")
+        print("::warning::Local roster artwork is incomplete; see roster-coverage.json")
+    if not all(required_status_map.values()):
+        raise SystemExit("Required King of the Ring entrants are missing local portraits; deployment stopped.")
 
     import os
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write(
-                "## WWE 2K26 Artwork Coverage\n\n"
+                "## WWE 2K26 Local Artwork Coverage\n\n"
                 f"Status: **{report['status']}**\n\n"
-                f"Verified {verified}/{expected}; indexed {len(result)}.\n\n"
+                f"Locally hosted: {localized}/{expected} portraits ({report['asset_megabytes']} MB).\n\n"
+                f"Missing: {len(missing)}.\n\n"
+                f"Required King of the Ring entrants: {required_status_map}\n\n"
                 f"Official fallback profiles indexed: {len(official)}.\n\n"
-                f"Requested portraits: {required_status_map}\n\n"
                 f"Source error: {source_error or 'None'}\n"
                 f"Official fallback error: {official_error or 'None'}\n"
             )

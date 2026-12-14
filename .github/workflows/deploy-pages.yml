@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate Overlay Pack
         run: |
+          python3 -m py_compile scripts/build-roster.py
           python3 tests/check.py
           node --check /tmp/gta-vi-overlay.js
           node tests/gta-check.cjs
