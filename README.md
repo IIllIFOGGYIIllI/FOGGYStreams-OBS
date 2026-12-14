@@ -57,3 +57,10 @@ All seven full-screen scenes have independent text settings, with editable share
 ## GTA VI 2.1 — OBS Direct Synchronisation
 
 Use OBS Studio's built-in WebSocket server (Tools → WebSocket Server Settings) with authentication enabled. In Opera GX, open the studio's OBS Setup & Backup tab and connect using the local port and password. No external relay, additional software or paid hosting is used. Saved settings are sent via the obs-browser emit_event vendor request; draft settings remain local. The controller reconnects while the page is open and re-sends published state every two seconds so newly activated sources receive it. The password is memory-only. Existing browser source URLs remain compatible; refresh stale v2.0 sources once after deploying. Confirm the cyan test message in OBS; a vendor acknowledgement alone cannot confirm visual output.
+
+
+## Tournament Production Workflow
+
+Ringside Live tournament brackets support **4 or 8 entrants**. Entrant order determines the first-round pairings. Build the bracket in the Tournament tab, then prepare the individual matches in Event Setup and operate them from the Live Director. After each match, record the same winner in the Tournament tab; the winner advances backstage. Select **Take Bracket To Air** to publish the updated bracket. The Live Director's match result does not currently advance the tournament bracket automatically. The final bracket graphic highlights the champion after the final winner is recorded.
+
+For a clean broadcast, use Preview before taking graphics to Program, publish the event rundown and tournament bracket between matches, take each match card to air before gameplay, and use **Return To Gameplay** to clear the graphic. Keep the Program Output and OBS preview monitors visible while producing.
