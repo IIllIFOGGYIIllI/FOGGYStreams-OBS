@@ -17,4 +17,4 @@ assert.ok(!fs.readFileSync("wwe-2k26/roster.js","utf8").includes('referrerPolicy
 assert.ok(!fs.readFileSync("wwe-2k26/production.js","utf8").includes('referrerPolicy="no-referrer"'));
 console.log("Ordered artwork fallbacks and browser-default referrer policy passed");
 
-const localSources=vm.runInContext("portraitAttributes('AJ Styles', {'AJ Styles':'assets/roster/aj-styles-custom.webp'})",ctx);assert.deepEqual(Array.from(localSources),["assets/roster/aj-styles-custom.webp"]);console.log("Self-hosted roster asset paths passed");
+const localSources=vm.runInContext("portraitAttributes('AJ Styles', {'AJ Styles':'assets/roster/aj-styles-custom.webp'})",ctx);assert.equal(localSources[0],"assets/roster/aj-styles-custom.webp");assert.ok(localSources.some(x=>x==="assets/roster/aj-styles.webp"));console.log("Self-hosted roster asset paths passed");
