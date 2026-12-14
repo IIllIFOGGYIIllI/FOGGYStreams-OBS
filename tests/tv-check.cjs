@@ -18,3 +18,27 @@ assert.ok(!fs.readFileSync("wwe-2k26/production.js","utf8").includes('referrerPo
 console.log("Ordered artwork fallbacks and browser-default referrer policy passed");
 
 const localSources=vm.runInContext("portraitAttributes('AJ Styles', {'AJ Styles':'assets/roster/aj-styles-custom.webp'})",ctx);assert.equal(localSources[0],"assets/roster/aj-styles-custom.webp");assert.ok(localSources.some(x=>x==="assets/roster/aj-styles.webp"));console.log("Self-hosted roster asset paths passed");
+
+
+ctx.location.search="?scene=tournament";
+const makeMatch=(a,b,winner=null)=>({people:[{name:a},{name:b}],winner:winner?{name:winner}:null});
+const bracket8=[[makeMatch("Bron Breakker","Randy Orton"),makeMatch("Oba Femi","LA Knight"),makeMatch("Jacob Fatu","Cody Rhodes"),makeMatch("Gunther","Seth Rollins")],[makeMatch("TBD","TBD"),makeMatch("TBD","TBD")],[makeMatch("TBD","TBD")]];
+const html8=vm.runInContext("tvGraphic('tournament',{productionAir:{event:'Ringside Live',theme:'Ringside Live',tournamentName:'King Of The Ring',bracket:"+JSON.stringify(bracket8)+"}},()=>'',String)",ctx);
+assert.ok(html8.includes('tv-bracket-board eight'));
+assert.equal((html8.match(/class="tv-bracket-match /g)||[]).length,7);
+assert.equal((html8.match(/class="tv-bracket-wire"/g)||[]).length,4);
+assert.ok(html8.includes("QUARTER-FINALS"));
+assert.ok(html8.includes("SEMI-FINALS"));
+assert.ok(html8.includes("CHAMPIONSHIP FINAL"));
+assert.ok(html8.includes("Bron Breakker")&&html8.includes("Seth Rollins"));
+const bracket4=[[makeMatch("Bron Breakker","Randy Orton"),makeMatch("Oba Femi","LA Knight")],[makeMatch("TBD","TBD")]];
+const html4=vm.runInContext("tvGraphic('tournament',{productionAir:{event:'Ringside Live',theme:'Ringside Live',tournamentName:'King Of The Ring',bracket:"+JSON.stringify(bracket4)+"}},()=>'',String)",ctx);
+assert.ok(html4.includes('tv-bracket-board four'));
+assert.equal((html4.match(/class="tv-bracket-match /g)||[]).length,3);
+assert.equal((html4.match(/class="tv-bracket-wire"/g)||[]).length,2);
+const crowned=[[makeMatch("A","B","A"),makeMatch("C","D","C")],[makeMatch("A","C","A")]];
+const htmlChampion=vm.runInContext("tvGraphic('tournament',{productionAir:{event:'Ringside Live',theme:'Ringside Live',tournamentName:'King Of The Ring',bracket:"+JSON.stringify(crowned)+"}},()=>'',String)",ctx);
+assert.ok(htmlChampion.includes('tv-bracket-champion'));
+assert.ok(htmlChampion.includes('KING OF THE RING'));
+assert.ok(htmlChampion.includes('<strong>A</strong>'));
+console.log("Four- and eight-entrant TV brackets, connectors and champion panel passed");

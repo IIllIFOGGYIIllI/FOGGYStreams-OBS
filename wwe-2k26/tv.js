@@ -25,10 +25,42 @@ function tvGraphic(mode,s,frame,e){
  if(mode==="match-result"||mode==="championship"||mode==="mystery-reveal"){let name=mode==="championship"?p.title?.holder||"Vacant":mode==="mystery-reveal"?p.reveal?.name||"Mystery Superstar":m.winner||"Result Pending";let subject=mode==="mystery-reveal"?p.reveal||{name,hidden:true}:mode==="match-result"?m.people?.find(x=>!x.hidden&&x.name===name)||{name}:{name,image:p.title?.image||""};let heading=mode==="championship"?"Champion":mode==="mystery-reveal"?(subject.hidden?"Who Will It Be?":"Surprise Entrant"):"Winner";let strap=mode==="championship"?p.title?.name||s.championship:mode==="mystery-reveal"?"Mystery Superstar Reveal":m.title||m.type||"Match Result";return start(mode==="match-result"?"Official Result":mode==="championship"?"Championship Spotlight":"Mystery Superstar","tv-result")+ '<div class="tv-feature">'+person(subject)+'</div><div class="tv-feature-copy">'+logo+'<div class="tv-feature-tag">'+e(mode==="match-result"&&m.resultHeadline?m.resultHeadline:L(heading))+'</div><h1>'+e(L(name))+'</h1><div class="tv-feature-strap">'+e(mode==="match-result"&&m.resultStrap?m.resultStrap:L(strap))+'</div>'+(mode==="match-result"&&m.method?'<p>'+e(L("Victory By"))+' '+e(m.method)+'</p>':"")+'</div>'+end}
  if(mode==="event-card"){const list=(p.matches||[]).filter(x=>x.people?.length>=2);return start("Tonight’s Match Card")+logo+'<div class="tv-event-list count-'+Math.max(1,Math.min(8,list.length))+'">'+(list.slice(0,8).map((x,i)=>'<div class="tv-event-row"><b>'+String(i+1).padStart(2,"0")+'</b><div class="tv-mini">'+x.people.slice(0,8).map(y=>person(y)).join("")+'</div><div><strong>'+e(x.people.map(y=>y.hidden?L("Mystery Superstar"):y.name).join(" • "))+'</strong><span>'+e([x.title,x.format,x.type].filter(Boolean).join(" • "))+'</span></div><em>'+e(L(x.winner?"Complete":x.main?"Main Event":"Scheduled"))+'</em></div>').join("")||'<div class="tv-empty">'+e(L("No Matches Published"))+'</div>')+'</div>'+end}
  if(mode==="tournament"){
- const br=p.bracket||[],r=br.length;if(!r)return start("Tournament Bracket")+logo+'<div class="tv-empty">'+e(L("Tournament To Be Announced"))+'</div>'+end;
- const pair=x=>'<div class="tv-pair">'+x.people.map(y=>{let n=y.hidden?L("Mystery Superstar"):y.name==="TBD"?L("TBD"):y.name,u=pic(y),won=x.winner?.name===y.name&&!y.hidden;return '<div class="tv-seed '+(won?"won":"")+'">'+(u?photo(y):'<span>?</span>')+'<b>'+e(n)+'</b></div>'}).join("")+'</div>';
- const half=(right)=>Array.from({length:r-1},(_,i)=>{let j=right?r-2-i:i;let a=br[j],h=a.length/2;return '<div class="tv-round"><small>'+e(j===r-2?L("Semi Finals"):j===r-3?L("Quarter Finals"):L("Round")+" "+(j+1))+'</small><div>'+a.slice(right?h:0,right?a.length:h).map(pair).join("")+'</div></div>'}).join("");
- const final=br[r-1][0];return start("Tournament Bracket")+'<div class="tv-bracket-logo">'+logo+'<h2>'+e(p.tournamentName||"Championship Tournament")+'</h2></div><div class="tv-bracket" style="--rounds:'+Math.max(1,r-1)+';--density:'+Math.max(1,br[0].length/2)+'">'+half(false)+'<div class="tv-round final"><small>'+e(L("Final"))+'</small><div>'+pair(final)+(final.winner?'<div class="tv-crown">'+e(L("Champion"))+'<br>'+e(final.winner.name)+'</div>':"")+'</div></div>'+half(true)+'</div>'+end;
+  const br=p.bracket||[],r=br.length,first=br[0]||[];
+  if(!r)return start("Tournament Bracket")+logo+'<div class="tv-empty">'+e(L("Tournament To Be Announced"))+'</div>'+end;
+  const eight=first.length>=4,final=br[r-1]?.[0]||{people:[{name:"TBD"},{name:"TBD"}]};
+  const node=(match,position,slot,label)=>{
+   const people=(match?.people||[]).slice(0,2);
+   while(people.length<2)people.push({name:"TBD"});
+   const entrants=people.map(person=>{
+    const item=person||{name:"TBD"},name=item.hidden?L("Mystery Superstar"):item.name||"TBD";
+    const pending=name==="TBD",winner=!!match?.winner&&match.winner.name===item.name&&!item.hidden;
+    const sources=item.hidden?[]:portraitAttributes(item.name,p.roster||{},item.image).map(safe).filter(Boolean);
+    const image=sources.length?'<img src="'+e(sources[0])+'" alt="" data-candidates="'+e(JSON.stringify(sources.slice(1)))+'" onerror="portraitError(this)">':"";
+    const initials=pending||item.hidden?"?":name.split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase();
+    return '<div class="tv-bracket-entrant'+(winner?" is-winner":"")+(pending?" is-pending":"")+'"><span class="tv-bracket-avatar">'+image+'<i>'+e(initials)+'</i></span><b>'+e(name)+'</b>'+(winner?'<small>ADVANCES</small>':"")+'</div>';
+   }).join("");
+   return '<article class="tv-bracket-match '+position+'" style="--slot:'+slot+'%"><div class="tv-bracket-match-tag">'+e(label)+'</div><div class="tv-bracket-card">'+entrants+'</div></article>';
+  };
+  const labels=eight?
+   '<div class="tv-bracket-label qf-left">QUARTER-FINALS</div><div class="tv-bracket-label sf-left">SEMI-FINALS</div><div class="tv-bracket-label final-label">FINAL</div><div class="tv-bracket-label sf-right">SEMI-FINALS</div><div class="tv-bracket-label qf-right">QUARTER-FINALS</div>':
+   '<div class="tv-bracket-label sf-left">SEMI-FINALS</div><div class="tv-bracket-label final-label">FINAL</div><div class="tv-bracket-label sf-right">SEMI-FINALS</div>';
+  const wires=eight?
+   '<path class="tv-bracket-wire" d="M180 100 H192.5 V200 H205 M180 300 H192.5 V200"/><path class="tv-bracket-wire" d="M385 200 H392.5 V400 H400"/><path class="tv-bracket-wire" d="M820 500 H807.5 V600 H795 M820 700 H807.5 V600"/><path class="tv-bracket-wire" d="M615 600 H607.5 V400 H600"/>':
+   '<path class="tv-bracket-wire" d="M385 200 H392.5 V400 H400"/><path class="tv-bracket-wire" d="M615 600 H607.5 V400 H600"/>';
+  let matches="";
+  if(eight){
+   matches+=node(br[0]?.[0],"qf-left",12.5,"MATCH 01")+node(br[0]?.[1],"qf-left",37.5,"MATCH 02");
+   matches+=node(br[1]?.[0],"sf-left",25,"SEMI 01");
+   matches+=node(final,"final",50,"CHAMPIONSHIP FINAL");
+   matches+=node(br[1]?.[1],"sf-right",75,"SEMI 02");
+   matches+=node(br[0]?.[2],"qf-right",62.5,"MATCH 03")+node(br[0]?.[3],"qf-right",87.5,"MATCH 04");
+  }else{
+   matches+=node(br[0]?.[0],"sf-left",25,"SEMI 01");
+   matches+=node(final,"final",50,"CHAMPIONSHIP FINAL");
+   matches+=node(br[0]?.[1],"sf-right",75,"SEMI 02");
+  }
+  const champion=final.winner?'<div class="tv-bracket-champion"><small>KING OF THE RING</small><strong>'+e(final.winner.name)+'</strong></div>':"";
+  return start("Tournament Bracket")+'<div class="tv-bracket-logo">'+logo+'<h2>'+e(p.tournamentName||"Championship Tournament")+'</h2></div><div class="tv-bracket-board '+(eight?"eight":"four")+'"><svg class="tv-bracket-wires" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+labels+matches+champion+'</div>'+end;
  }
  if(mode==="royal-rumble"){
  const a=p.rumble||[],active=a.filter(x=>x.status==="In Ring"),out=a.filter(x=>x.status==="Eliminated").length,entered=a.filter(x=>x.status!=="Waiting").length,waiting=a.length-entered,n=p.rumbleNotice;

@@ -69,3 +69,8 @@ For a clean broadcast, use Preview before taking graphics to Program, publish th
 ## Self-Hosted WWE 2K26 Artwork — Ringside Live 4.3.0
 
 Built-in Superstar portraits are now downloaded during deployment and stored in the site's own `wwe-2k26/assets/roster/` folder. The published roster manifest contains local asset paths rather than external image URLs, so the control room and broadcast graphics do not depend on WWE or third-party image servers during use. The build reuses a private GitHub Actions image cache and reports the exact number of locally hosted portraits and their total size. Custom artwork URLs remain supported as manual overrides. WWE and game artwork remains the property of its respective owners.
+
+
+## Tournament Bracket Presentation — Ringside Live 4.4.0
+
+The on-air bracket now uses a conventional mirrored tournament layout. Eight-entrant brackets place quarter-finals at the outer edges, semi-finals in the inner columns and the championship final in the centre. Four-entrant brackets show the two semi-finals feeding into the centre final. SVG advancement paths connect each round, winners are highlighted, and the completed final adds a King of the Ring champion panel. Both the control-room preview and Program output use the same broadcast renderer.
