@@ -97,6 +97,73 @@ def parse(html, base):
     parser.feed(html)
     return parser.results
 
+class SuperstarLinks(HTMLParser):
+    def __init__(self, base):
+        super().__init__(convert_charrefs=True)
+        self.base = base
+        self.current = None
+        self.links = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "a":
+            return
+        attributes = dict(attrs)
+        url = urljoin(self.base, attributes.get("href", ""))
+        path = urlparse(url).path
+        if re.match(r"^/superstars/[^/]+/?$", path):
+            self.current = {"url": url, "name": attributes.get("title", ""), "text": []}
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            item = self.current
+            name = textname(item["name"] or " ".join(item["text"]))
+            if 1 < len(name) <= 80:
+                self.links[name] = item["url"]
+            self.current = None
+
+class ProfileAssets(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag in ("img", "source"):
+            self.urls.extend(images(attributes, WWE))
+        elif tag == "meta" and attributes.get("property", "").lower() in ("og:image", "twitter:image"):
+            self.urls.extend(images({"src": attributes.get("content", "")}, WWE))
+
+def official_portraits(roster_names):
+    html = fetch(OFFICIAL)
+    index = SuperstarLinks(WWE)
+    index.feed(html)
+    roster_by_key = {}
+    for name in roster_names:
+        roster_by_key.setdefault(roster_key(name), name)
+    targets = [
+        (roster_by_key[roster_key(name)], url)
+        for name, url in index.links.items()
+        if roster_key(name) in roster_by_key
+    ]
+
+    def fetch_profile(item):
+        roster_name, url = item
+        try:
+            page = fetch(url)
+            parser = ProfileAssets()
+            parser.feed(page)
+            return roster_name, list(dict.fromkeys(parser.urls))
+        except Exception:
+            return roster_name, []
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        profiles = list(pool.map(fetch_profile, targets))
+    return {name: urls for name, urls in profiles if urls}
+
 def valid_image(url):
     try:
         req = Request(url, headers={
@@ -158,8 +225,8 @@ def main():
     official = {}
     official_error = ""
     try:
-        official = parse(fetch(OFFICIAL), WWE)
-        print(f"Official WWE portrait fallback: {len(official)} superstar entries")
+        official = official_portraits(result.keys())
+        print(f"Official WWE portrait fallback: {len(official)} matching profiles")
     except Exception as exc:
         official_error = str(exc)
         print(f"Official WWE fallback unavailable: {official_error}")
