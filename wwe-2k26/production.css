@@ -11,3 +11,14 @@
 
 /* Ringside Live 4.2 */.rl-director-heading{display:flex;align-items:center;gap:20px}.rl-director-heading img{width:155px;max-width:34%;height:auto;object-fit:contain}.rl-director-heading h1{margin:0!important}.rl-director-heading p{margin:4px 0!important}#producer .p-banner{background:linear-gradient(125deg,#0b0c10 0%,#17191f 64%,#8c071b 100%);border-bottom:3px solid #d90b23}#producer .primary{background:#c50b24;color:white;border-color:#e34050}#producer .p-queue.selected{border-color:#d90b23;background:#37141e}#producer .live-heading>div:last-child{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
 .rl-director-heading img{width:210px;max-width:36%;object-fit:contain;image-rendering:auto}#producer .p-screen iframe{height:100%;aspect-ratio:auto}
+
+/* Tournament producer workflow */
+#producer .tournament-guide{margin:12px 0 18px;padding:14px 18px;border:1px solid #3f4b5d;border-left:4px solid #d90b23;border-radius:8px;background:linear-gradient(110deg,#151b26,#10151e);color:#dce4ef}
+#producer .tournament-guide>strong{display:block;color:#fff;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+#producer .tournament-guide ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:10px 0 8px;padding-left:22px}
+#producer .tournament-guide li{padding-left:2px;color:#c5cedc;font-size:13px;line-height:1.45}
+#producer .tournament-guide p{margin:8px 0 0;padding-top:8px;border-top:1px solid #ffffff1a;color:#ffb7c0;font-size:12px;line-height:1.45}
+#producer .p-tmatch{background:linear-gradient(110deg,#171f2c,#111722);border:1px solid #354255;border-left:3px solid #d90b23;border-radius:5px;margin:8px 0;padding:12px 14px}
+#producer .p-tmatch strong{color:#fff;letter-spacing:.4px}
+#producer .p-tmatch small{display:block;color:#8fe0b7;margin-top:5px;font-weight:700}
+@media(max-width:800px){#producer .tournament-guide ol{grid-template-columns:1fr}}
