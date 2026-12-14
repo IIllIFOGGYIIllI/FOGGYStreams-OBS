@@ -64,3 +64,8 @@ Use OBS Studio's built-in WebSocket server (Tools → WebSocket Server Settings)
 Ringside Live tournament brackets support **4 or 8 entrants**. Entrant order determines the first-round pairings. Build the bracket in the Tournament tab, then prepare the individual matches in Event Setup and operate them from the Live Director. After each match, record the same winner in the Tournament tab; the winner advances backstage. Select **Take Bracket To Air** to publish the updated bracket. The Live Director's match result does not currently advance the tournament bracket automatically. The final bracket graphic highlights the champion after the final winner is recorded.
 
 For a clean broadcast, use Preview before taking graphics to Program, publish the event rundown and tournament bracket between matches, take each match card to air before gameplay, and use **Return To Gameplay** to clear the graphic. Keep the Program Output and OBS preview monitors visible while producing.
+
+
+## Artwork Reliability Update — Ringside Live 4.2.4
+
+The WWE 2K26 roster index now stores ordered portrait fallback URLs instead of a single image per Superstar. It checks game-roster artwork first, then tries a matching WWE.com profile image and any project seed portrait. The browser advances to the next candidate automatically if an image fails. WWE.com profile images are a fallback and may not match the exact in-game attire.

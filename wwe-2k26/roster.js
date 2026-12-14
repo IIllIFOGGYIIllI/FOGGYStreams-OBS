@@ -21,10 +21,11 @@ const ROSTER_GENERATED=typeof GENERATED_ROSTER==="object"&&GENERATED_ROSTER?GENE
 const ROSTER_REPORT=typeof GENERATED_COVERAGE==="object"&&GENERATED_COVERAGE?GENERATED_COVERAGE:{status:"not-built",expected:null,indexed:0,verified:0,missing:[]};
 const rosterKey=v=>String(v??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const ROSTER_NAMES=[...new Set([...Object.keys(ROSTER_GENERATED),...ROSTER_FALLBACK_NAMES,...Object.keys(ROSTER_SEED)])];
-function rosterLibrary(custom={}){return {...Object.fromEntries(Object.entries(ROSTER_GENERATED).filter(([n,u])=>typeof u==="string"&&u)),...ROSTER_SEED,...custom}}
+function portraitList(value){return (Array.isArray(value)?value:[value]).filter(x=>typeof x==="string"&&/^https:\/\//i.test(x))}
+function rosterLibrary(custom={}){return {...Object.fromEntries(Object.entries(ROSTER_GENERATED).filter(([n,u])=>portraitList(u).length)),...ROSTER_SEED,...custom}}
 function rosterName(value,custom={}){const k=rosterKey(value);const all=[...new Set([...Object.keys(custom),...ROSTER_NAMES])];return all.find(n=>rosterKey(n)===k)||ROSTER_ALIASES[k]||String(value??"").trim()}
-function lookupPortrait(lib,name){const k=rosterKey(name);return lib[name]||Object.entries(lib).find(([n])=>rosterKey(n)===k)?.[1]||""}
-function rosterPortraitCandidates(value,custom={}){const n=rosterName(value,custom);return [...new Set([lookupPortrait(custom,n),lookupPortrait(ROSTER_SEED,n),lookupPortrait(ROSTER_GENERATED,n)].filter(x=>typeof x==="string"&&/^https:\/\//i.test(x)))]}
+function lookupPortrait(lib,name){const k=rosterKey(name);return lib[name]??Object.entries(lib).find(([n])=>rosterKey(n)===k)?.[1]??""}
+function rosterPortraitCandidates(value,custom={}){const n=rosterName(value,custom);return [...new Set([...portraitList(lookupPortrait(custom,n)),...portraitList(lookupPortrait(ROSTER_GENERATED,n)),...portraitList(lookupPortrait(ROSTER_SEED,n))])]}
 function rosterPortrait(value,custom={}){return rosterPortraitCandidates(value,custom)[0]||""}
 function portraitError(img){let a=[];try{a=JSON.parse(img.dataset.candidates||"[]")}catch{};const n=a.shift();if(n){img.dataset.candidates=JSON.stringify(a);img.src=n;return}img.hidden=true;img.dispatchEvent(new Event("portraitmissing"))}
-function portraitAttributes(value,custom={},override=""){return [...new Set([override,...rosterPortraitCandidates(value,custom)].filter(x=>typeof x==="string"&&/^https:\/\//i.test(x)))]}
+function portraitAttributes(value,custom={},override=""){return [...new Set([...portraitList(override),...rosterPortraitCandidates(value,custom)])]}
