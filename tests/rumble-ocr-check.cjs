@@ -72,3 +72,14 @@ assert.equal(call('(()=>{let events=0;const input={value:"",dispatchEvent(){even
 assert.equal(call('(()=>{let events=0;const input={value:"",dispatchEvent(){events++}};syncRumbleList(input,[{name:"CM Punk",entryNumber:10}],input);return events})()'),0,"Do not interrupt an active editor");
 assert.ok(source.indexOf('id="pr-entry-desk"')<source.indexOf('class="rumble-scanner"'),"Live tracker is above diagnostics");
 console.log("Live entrant list synchronization checks passed.");
+assert.equal(call('prepareRumbleStarters([],"CM Punk","Axiom",100).list.map(x=>x.entryNumber).join(",")'),"1,2");
+assert.equal(call('prepareRumbleStarters([],"CM Punk","CM Punk",100).ok'),false);
+assert.equal(call('prepareRumbleStarters([],"","Axiom",100).ok'),false);
+assert.equal(call('(()=>{const a=[{name:"JD McDonagh",entryNumber:2,status:"Eliminated"}];const r=prepareRumbleStarters(a,"CM Punk","Axiom",100);return !r.ok&&a.length===1})()'),true,"A conflict must not partially register entrant one");
+assert.equal(call('prepareRumbleStarters([{name:"CM Punk",entryNumber:1,status:"Eliminated"},{name:"Axiom",entryNumber:2,status:"In Ring"}],"CM Punk","Axiom",100).list[0].status'),"Eliminated");
+assert.equal(call('prepareRumbleStarters([{name:"JD McDonagh",entryNumber:20,status:"Eliminated"}],"CM Punk","Axiom",100).list.length'),3);
+assert.equal(call('rumbleStarterSource([{inputName:"Game Capture"},{inputName:"Mic"}],"")'),"Game Capture");
+assert.equal(call('rumbleStarterSource([{inputName:"Camera"},{inputName:"PS5"}],"PS5")'),"PS5");
+assert.equal(call('rumbleStarterSource([{inputName:"Camera"}],"")'),"");
+assert.ok(source.includes('id="prstarter-start"'));
+console.log("Starting entrant workflow and safe source selection passed.");
