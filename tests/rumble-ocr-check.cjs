@@ -201,3 +201,12 @@ assert.equal(call('(()=>{const a=[{name:"Joaquin Wilde",status:"Eliminated",entr
 assert.ok(source.includes('if(rumbleVerifiedHudName(reads))break'));
 assert.ok(source.includes('number:p.hudRecovered&&p.entryNumber==null?null'));
 console.log("Verified HUD identity independent of entrant membership and unnumbered recovery passed.");
+assert.equal(call('rumbleEliminationTreatments()[2].join(":")'),"100:7","Replay-tested lower-threshold fallback");
+assert.equal(call('rumbleHudFrameConsensus(null,[{name:"Joaquin Wilde",confidence:80}],1000).name'),"");
+assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:80}],2000).name'),"Joaquin Wilde");
+assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:80}],1000).name'),"","Same capture cannot count twice");
+assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Goldberg"}]},[{name:"Joaquin Wilde",confidence:80}],2000).name'),"");
+assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:80}],12000).name'),"");
+assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:80},{name:"Goldberg",confidence:1}],2000).name'),"");
+assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:5}],2000).name'),"");
+console.log("Replay-tested name fallback and distinct-frame consensus passed.");
