@@ -150,3 +150,13 @@ assert.equal(call('rumbleGuessHealthRun(Array.from({length:80},(_,i)=>[20,200,20
 assert.ok(source.includes('if(guess.key&&guess.key!==victim.value)credit.value=guess.key'),"Suggestion only changes editable selector on explicit action");
 assert.ok(source.includes('if($("pr-elim-mode").value==="auto"&&count>=2){recordHudElimination(key);'),"Automatic victim registration must not award guessed credit");
 console.log("Prior HUD evidence and unconfirmed eliminator suggestions passed.");
+assert.equal(call('rumbleEliminationLevel(.65)'),"review","Observed browser score must create a review");
+assert.equal(call('rumbleEliminationLevel(.599)'),"none");
+assert.equal(call('rumbleEliminationLevel(.72)'),"strong");
+assert.equal(call('rumbleEliminationLevel(NaN)'),"none");
+assert.equal(call('rumbleEliminationStreak({slot:1,at:1000,count:1},1,2000,.65)'),0,"Weak marker cannot count towards automatic elimination");
+assert.equal(call('rumbleEliminationStreak({slot:1,at:1000,count:0},1,2000,.78)'),1);
+assert.equal(call('rumbleEliminationStreak({slot:1,at:1000,count:1},1,2000,.78)'),2);
+assert.equal(call('rumbleEliminationStreak({slot:1,at:1000,count:1},1,1000,.78)'),1,"Same timestamp is not a new agreeing frame");
+assert.ok(source.includes('if(rumbleEliminationLevel(best)!=="none")hits.push'),"Review threshold feeds actual marker detector");
+console.log("Separate review and automatic marker thresholds passed.");
