@@ -179,3 +179,9 @@ assert.equal(call('rumbleGuessBarPresent(Array.from({length:80},(_,i)=>[100,100,
 assert.ok(source.includes('if(chooseRumbleDigitConsensus(reads).number===null&&!reads.some(x=>x.number!==null))'));
 assert.ok(source.includes('mode:mode+" padded"'));
 console.log("Marker OCR fallback, padded digit retry and HUD bar recovery passed.");
+assert.equal(call('rumbleReviewIdentity(3,"akira tozawa",24000,{id:"old-slot",at:1000,raw:"akira tozawa"},new Map([["akira tozawa","akira-review"]]))'),"akira-review","Same identified victim retains a single review despite delayed HUD frames");
+assert.equal(call('rumbleReviewIdentity(3,"hector flores",24000,{id:"old-slot",at:23000,raw:"akira tozawa"},new Map([["akira tozawa","akira-review"]]))'),"hud-3-24000","Different victim in same slot is a separate review");
+assert.equal(call('rumbleCaptureEpisode(3,28000,{id:"capture-3-24000",at:25000}).id'),"capture-3-24000","Persistent marker keeps one capture ID");
+assert.equal(call('rumbleCaptureEpisode(3,40000,{id:"capture-3-24000",at:28000}).id'),"capture-3-40000","Later episode receives a new ID");
+assert.ok(!source.includes('"capture-"+Math.floor(at/5000)'));
+console.log("Elimination review and replay episode deduplication passed.");
