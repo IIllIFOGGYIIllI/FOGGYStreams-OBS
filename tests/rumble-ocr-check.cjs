@@ -51,3 +51,18 @@ assert.equal(call('rumbleContentArea(1536,864,()=>{throw Error("No margin inspec
 assert.equal(call('rumblePixelBounds(rumbleMapArea(rumbleDefaultArea("number"),rumbleContentArea(1696,864,()=>true)),1696,864).x'),1132);
 assert.equal(call('rumblePixelBounds(rumbleMapArea(rumbleDefaultArea("name"),rumbleContentArea(1696,864,()=>true)),1696,864).x'),1228);
 console.log("Rumble OCR regression tests passed: calibrated geometry, capture margins, banner gating, strict digits and multiline names.");
+
+const complete='{present:true,candidate:{name:"CM Punk",number:10,matchScore:1},confidence:85,nameVotes:2,numberReads:[{number:10,confidence:82},{number:10,confidence:84}]}';
+assert.equal(call('rumbleRegistrationDecision('+complete+',1)'),true,"Strong agreement registers immediately");
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',confidence:50},1)'),false);
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',confidence:50},2)'),true);
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',nameVotes:1},2)'),false);
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',numberReads:[{number:10,confidence:82}]},2)'),false);
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',present:false},2)'),false);
+assert.equal(call('(()=>{const a=[];mergeRumbleEntrant(a,"CM Punk",10,100);return a[0].status})()'),"In Ring");
+assert.equal(call('(()=>{const a=[];mergeRumbleEntrant(a,"CM Punk",10,100);return mergeRumbleEntrant(a,"CM Punk",10,200).duplicate})()'),true);
+assert.equal(call('(()=>{const a=[];mergeRumbleEntrant(a,"CM Punk",10,100);a[0].status="Eliminated";mergeRumbleEntrant(a,"CM Punk",10,200);return a[0].status})()'),"Eliminated");
+assert.equal(call('(()=>{const a=[];mergeRumbleEntrant(a,"CM Punk",10,100);return mergeRumbleEntrant(a,"Axiom",10,200).ok})()'),false);
+assert.equal(call('(()=>{const a=[{name:"CM Punk",status:"Waiting"}];mergeRumbleEntrant(a,"CM Punk",10,100);return a[0].entryNumber})()'),10);
+assert.ok(source.includes("updateRumbleEntryDesk();refreshRumbleTracker"));
+console.log("Entrant registration and elimination retention checks passed.");
