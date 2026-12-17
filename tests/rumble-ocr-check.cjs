@@ -6,7 +6,7 @@ assert.ok(start>=0&&end>start,"Rumble OCR helper block must exist");
 const context=vm.createContext({
  ROSTER_NAMES:["Axiom","Rey Mysterio","CM Punk","Stone Cold Steve Austin","Brutus Creed","JD McDonagh"],
  d:{roster:{}},
- rosterKey:v=>String(v??"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()
+ rosterKey:v=>String(v??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()
 });
 vm.runInContext(source.slice(start,end),context);
 const call=expression=>vm.runInContext(expression,context);
