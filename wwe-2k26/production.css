@@ -22,3 +22,6 @@
 #producer .p-tmatch strong{color:#fff;letter-spacing:.4px}
 #producer .p-tmatch small{display:block;color:#8fe0b7;margin-top:5px;font-weight:700}
 @media(max-width:800px){#producer .tournament-guide ol{grid-template-columns:1fr}}
+
+/* 4.10.5 — compact live Rumble elimination controls */
+#producer .pr-active-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:12px;border-left-color:#559c75;padding:9px 12px}#producer .pr-active-identity{min-width:0}#producer .pr-active-identity small{margin:3px 0 0}#producer .pr-elim-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}#producer .pr-elim-controls label{margin:0;font-size:12px}#producer .pr-elim-controls select{display:block;width:100%;margin:4px 0 0;min-width:0}#producer .pr-elim-controls button{margin:0;white-space:nowrap}#producer #pr-entry-desk details{margin:10px 0}#producer #pr-entry-desk summary{cursor:pointer;padding:9px 0;font-weight:700}#producer .pr-history-row{border-left-color:#637083;padding:8px 12px}@media(max-width:740px){#producer .pr-active-row{grid-template-columns:1fr;gap:6px}}

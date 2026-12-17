@@ -102,3 +102,8 @@ assert.equal(call('rumblePartialFields({number:9,name:""},"SY XX").name'),"SY XX
 assert.equal(call('rumblePartialFields({number:null,name:"Akira Tozawa"},"").number'),"");
 assert.equal(call('rumblePartialFields({number:9,name:"Syxx"},"SY XX").name'),"Syxx");
 console.log("Whitespace-safe exact roster matching and partial candidate checks passed.");
+assert.ok(source.includes('activeRows.filter(v=>v.i!==i)'),"Eliminator menu excludes the victim");
+assert.ok(source.includes('if(document.activeElement!==select)options()'),"Do not replace options during active selection");
+assert.ok(source.includes('const who=select.value,j=who===""?null:Number(who)'),"Each row records its own selected eliminator");
+assert.ok(source.includes('id="pr-out-history"'),"Eliminated records remain accessible in separate history");
+console.log("Compact per-entrant elimination desk checks passed.");
