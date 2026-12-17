@@ -44,4 +44,10 @@ assert.equal(call('rumbleBannerPresent({blue:.78,ink:50,left:1,right:12},{white:
 assert.equal(call('rumbleBannerPresent({blue:.12,ink:50,left:1,right:12},{white:.73,ink:100,left:2,right:80})'),false);
 assert.ok(source.includes('for(const mode of ["6","11"])'),"Name recognition must support multiple lines");
 assert.ok(source.includes('function exactRumbleName('),"Auto scan must require an exact full name");
-console.log("Rumble OCR regression tests passed: calibrated geometry, banner gating, strict digits and multiline names.");
+assert.equal(call('rumbleContentArea(1696,864,()=>true).w'),1536/1696,"Symmetric black side margins excluded");
+assert.equal(call('rumbleContentArea(1536,944,()=>true).h'),864/944,"Symmetric black top and bottom margins excluded");
+assert.equal(call('rumbleContentArea(1696,864,()=>false).w'),1,"Do not crop wider content without black margins");
+assert.equal(call('rumbleContentArea(1536,864,()=>{throw Error("No margin inspection needed")}).w'),1);
+assert.equal(call('rumblePixelBounds(rumbleMapArea(rumbleDefaultArea("number"),rumbleContentArea(1696,864,()=>true)),1696,864).x'),1132);
+assert.equal(call('rumblePixelBounds(rumbleMapArea(rumbleDefaultArea("name"),rumbleContentArea(1696,864,()=>true)),1696,864).x'),1228);
+console.log("Rumble OCR regression tests passed: calibrated geometry, capture margins, banner gating, strict digits and multiline names.");
