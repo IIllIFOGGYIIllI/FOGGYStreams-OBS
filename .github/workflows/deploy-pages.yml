@@ -34,6 +34,7 @@ jobs:
           node --check wwe-2k26/tv.js
           node --check wwe-2k26/roster.js
           node tests/tv-check.cjs
+          node tests/rumble-ocr-check.cjs
           for file in wwe-2k26/review/*.js; do node --check "$file"; done
       - name: Stage Website
         run: |
