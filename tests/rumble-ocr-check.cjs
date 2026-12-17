@@ -107,3 +107,13 @@ assert.ok(source.includes('if(document.activeElement!==select)options()'),"Do no
 assert.ok(source.includes('const who=select.value,j=who===""?null:Number(who)'),"Each row records its own selected eliminator");
 assert.ok(source.includes('id="pr-out-history"'),"Eliminated records remain accessible in separate history");
 console.log("Compact per-entrant elimination desk checks passed.");
+
+assert.ok(call('rumbleEliminationScore(rumbleEliminationTemplate())')>.99);
+assert.equal(call('rumbleEliminationScore(Array(288).fill(150))'),0,"Solid red health bar cannot match a word");
+assert.equal(call('rumbleEliminationScore(Array.from({length:288},(_,i)=>Math.floor(i/36)*20))'),0,"Horizontal stripes cannot match lettering");
+assert.equal(call('rumbleEliminationIdentity([{name:"Rosey",status:"In Ring"}],[{name:"Rosey",confidence:80},{name:"Rosey",confidence:70}]).name'),"Rosey");
+assert.equal(call('rumbleEliminationIdentity([{name:"Rosey",status:"In Ring"}],[{name:"Rosey",confidence:80},{name:"Erik",confidence:70}])'),null);
+assert.equal(call('rumbleEliminationIdentity([{name:"Rosey",status:"Eliminated"}],[{name:"Rosey",confidence:80},{name:"Rosey",confidence:70}])'),null);
+assert.equal(call('rumbleEliminationIdentity([{name:"Rosey",status:"In Ring"}],[{name:"Rosey",confidence:80}])'),null);
+assert.ok(source.includes('if(!scan.present){try{await scanRumbleEliminations'),"Entrant banners retain priority");
+console.log("Elimination marker and identity guard checks passed.");
