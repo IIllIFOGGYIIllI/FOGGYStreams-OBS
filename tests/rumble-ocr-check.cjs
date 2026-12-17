@@ -28,9 +28,14 @@ const single=call('chooseRumbleDigitConsensus([{number:21,raw:"21",confidence:82
 assert.equal(single.number,null,"A single read must not be trusted");
 assert.ok(source.includes('tessedit_char_whitelist:"0123456789"'),"Number pass must be digits-only");
 assert.ok(source.includes("numberRect"),"Number recognition must use its own calibrated selection");
-assert.ok(source.includes('for(const mode of ["7","8","10"])'),"Number OCR must test line, word, and character segmentation");
+assert.ok(source.includes('const attempts=[[0,"8"],[1,"7"],[0,"7"],[1,"8"]]'),"Number OCR must use word/line segmentation only");
 assert.ok(source.includes("recognizeRumblePip(worker,image,rect,digitRect)"),"PIP name and number crops must be independent");
 assert.ok(source.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'),"Name pass must be letters-only");
 assert.ok(!source.includes('raw.replace(/[gG]/g,"9")'),"No letter-to-digit substitutions allowed");
 assert.ok(!source.includes("reconcileRumbleEntryNumber"),"Entry sequence must not invent a number");
-console.log("Rumble OCR regression tests passed: strict digits, independent consensus, and roster name matching.");
+assert.equal(call('rumblePixelBounds({x:0.75,y:0.1,w:0.004,h:0.015},1920,1080).w'),8,"Single-digit selection must preserve source pixels");
+assert.equal(call('rumbleFitRect(640,420,1920,1080).y'),30,"Letterboxed capture geometry must map to actual image");
+assert.equal(call('rumbleFitRect(640,420,1920,1080).h'),360);
+assert.ok(source.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'),"Name OCR must preserve numeric roster suffixes");
+assert.ok(source.includes('id="prs-number-preview"')&&source.includes('id="prs-name-preview"'),"OCR inputs must be visible");
+console.log("Rumble OCR regression tests passed: crop geometry, strict digits, independent consensus, and roster name matching.");
