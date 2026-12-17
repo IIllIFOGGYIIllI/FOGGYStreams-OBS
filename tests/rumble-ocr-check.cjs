@@ -93,3 +93,12 @@ assert.equal(call('rumbleRegistrationDecision({...'+booker+',nameVotes:1},2)'),f
 assert.equal(call('rumbleRegistrationDecision({...'+booker+',candidate:{name:"Booker T",number:3,matchScore:.95}},2)'),false);
 assert.equal(call('(()=>{const a=prepareRumbleStarters([],"Crush","Cruz Del Toro",100).list;const scan='+booker+';if(rumbleRegistrationDecision(scan,1))mergeRumbleEntrant(a,scan.candidate.name,scan.candidate.number,200);return a.map(x=>x.entryNumber+":"+x.name).join("|")})()'),"1:Crush|2:Cruz Del Toro|3:Booker T");
 console.log("Low-confidence exact agreement regression checks passed.");
+assert.equal(call('resolveRumbleRosterName("SY XX",["Syxx","Goldberg"])'),"Syxx","OCR whitespace alone cannot block a unique exact roster match");
+assert.equal(call('resolveRumbleRosterName("SYXY",["Syxx","Goldberg"])'),"","Character substitutions remain forbidden");
+assert.equal(call('resolveRumbleRosterName("SY XX",["Syxx","S YXX"])'),"","Ambiguous compact matches remain blocked");
+assert.equal(call('resolveRumbleRosterName("REY MYSTERIO 08",["Rey Mysterio","Rey Mysterio \'08"])'),"Rey Mysterio \'08");
+assert.equal(call('rumblePartialFields({number:9,name:""},"SY XX").number'),"9");
+assert.equal(call('rumblePartialFields({number:9,name:""},"SY XX").name'),"SY XX");
+assert.equal(call('rumblePartialFields({number:null,name:"Akira Tozawa"},"").number'),"");
+assert.equal(call('rumblePartialFields({number:9,name:"Syxx"},"SY XX").name'),"Syxx");
+console.log("Whitespace-safe exact roster matching and partial candidate checks passed.");
