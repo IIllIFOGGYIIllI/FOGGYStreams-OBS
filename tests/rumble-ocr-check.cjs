@@ -134,3 +134,9 @@ assert.equal(call('rumbleEliminationIdentity([{name:"CM Punk",status:"In Ring"}]
 assert.equal(call('rumbleEliminationIdentity([{name:"CM Punk",status:"In Ring"},{name:"Haku",status:"In Ring"}],[{name:"CM Punk",confidence:77},{name:"CM Punk",confidence:86},{name:"Haku",confidence:40}])'),null,"Conflicting exact identity stays blocked");
 assert.equal(call('rumbleEliminationIdentity([{name:"CM Punk",status:"In Ring"}],[{name:"CM Punk",confidence:77},{name:"CM Punk",confidence:19}])'),null);
 console.log("Elimination name treatment and exact identity checks passed.");
+assert.equal(call('eliminationReviewId(0,"dudelove",1000,null)'),"hud-0-1000");
+assert.equal(call('eliminationReviewId(0,"dudelove",2000,{id:"existing",at:1000,raw:"dudelove"})'),"existing");
+assert.equal(call('eliminationReviewId(0,"haku",2000,{id:"existing",at:1000,raw:"dudelove"})'),"hud-0-2000");
+assert.ok(source.includes('reviewId=queueEliminationReview(hit,image,reads,victim,now);if(!victim)'),"A marker with unresolved name must still queue a review");
+assert.ok(source.includes('data-review-credit'),"Review supports immediate elimination credit");
+console.log("Elimination review queue checks passed.");
