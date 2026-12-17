@@ -191,3 +191,13 @@ assert.equal(call('(()=>{let a=[{name:"A",status:"Eliminated",eliminatedBy:"B",e
 assert.ok(source.includes('recordHudElimination(key,guess,!!guess,{at:now,observations:'));
 assert.ok(source.includes('saveRumbleQuickCredit(i,v.i,x.name,v.x.name)'));
 console.log("One-click elimination credit queue, candidate ranking and idempotent confirmation passed.");
+assert.equal(call('rumbleVerifiedHudName([{name:"Joaquin Wilde",confidence:50},{name:"Joaquin Wilde",confidence:60}])'),"Joaquin Wilde");
+assert.equal(call('rumbleVerifiedHudName([{name:"Joaquin Wilde",confidence:50},{name:"Goldberg",confidence:60}])'),"");
+assert.equal(call('(()=>{const a=[];const v=rumbleRecoverVictim(a,"Joaquin Wilde",10);return v.name+":"+v.entryNumber+":"+v.hudRecovered})()'),"Joaquin Wilde:null:true");
+assert.equal(call('(()=>{const a=[{name:"Joaquin Wilde",status:"Eliminated",entryNumber:8}];return rumbleRecoverVictim(a,"Joaquin Wilde",10)})()'),null);
+assert.equal(call('(()=>{const a=[{name:"Goldberg",status:"In Ring"}];return rumbleRecoverVictim(a,"Joaquin Wilde",1)})()'),null);
+assert.equal(call('(()=>{const a=[{name:"Joaquin Wilde",status:"Waiting",entryNumber:8}];return rumbleRecoverVictim(a,"Joaquin Wilde",10).entryNumber})()'),8);
+assert.equal(call('(()=>{const a=[{name:"Joaquin Wilde",status:"Eliminated",entryNumber:null,hudRecovered:true}];mergeRumbleEntrant(a,"Joaquin Wilde",8,4000);return a[0].entryNumber+":"+a[0].status})()'),"8:Eliminated");
+assert.ok(source.includes('if(rumbleVerifiedHudName(reads))break'));
+assert.ok(source.includes('number:p.hudRecovered&&p.entryNumber==null?null'));
+console.log("Verified HUD identity independent of entrant membership and unnumbered recovery passed.");
