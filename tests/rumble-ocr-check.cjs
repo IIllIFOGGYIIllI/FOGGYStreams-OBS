@@ -210,3 +210,11 @@ assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde
 assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:80},{name:"Goldberg",confidence:1}],2000).name'),"");
 assert.equal(call('rumbleHudFrameConsensus({frames:[{at:1000,name:"Joaquin Wilde"}]},[{name:"Joaquin Wilde",confidence:5}],2000).name'),"");
 console.log("Replay-tested name fallback and distinct-frame consensus passed.");
+assert.equal(call('rumbleVerifiedHudName([{name:"",raw:"COLOBERD",confidence:50},{name:"Goldberg",confidence:55},{name:"Goldberg",confidence:60,threshold:"native"}])'),"Goldberg");
+assert.equal(call('rumbleExactNameVotes([{name:"Syxx",confidence:12},{name:"Syxx",confidence:11},{name:"Syxx",confidence:8}]).name'),"Syxx");
+assert.equal(call('rumbleExactNameVotes([{name:"Syxx",confidence:12},{name:"Syxx",confidence:11}]).name'),"");
+assert.equal(call('rumbleExactNameVotes([{name:"Syxx",confidence:12},{name:"Syxx",confidence:11},{name:"Syxx",confidence:8},{name:"Haku",confidence:1}]).name'),"");
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',confidence:12,nameVotes:3},1)'),true);
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',confidence:12,nameVotes:3,numberReads:[{number:3,confidence:25},{number:3,confidence:25}]},2)'),false);
+assert.ok(source.includes('threshold:"native",mode'));
+console.log("Native-image fallback and exact short-name agreement passed.");
