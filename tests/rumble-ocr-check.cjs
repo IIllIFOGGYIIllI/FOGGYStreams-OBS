@@ -4,6 +4,7 @@ const source=fs.readFileSync("wwe-2k26/production.js","utf8");
 const start=source.indexOf(" function rumbleNameSimilarity("),end=source.indexOf(" function makeRumbleOcrVariants(",start);
 assert.ok(start>=0&&end>start,"Rumble OCR helper block must exist");
 const context=vm.createContext({
+ Event:class Event{constructor(type,options){this.type=type;this.bubbles=options?.bubbles}},
  ROSTER_NAMES:["Axiom","Rey Mysterio","CM Punk","Stone Cold Steve Austin","Brutus Creed","JD McDonagh"],
  d:{roster:{}},
  rosterKey:v=>String(v??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()
@@ -28,7 +29,7 @@ const single=call('chooseRumbleDigitConsensus([{number:21,raw:"21",confidence:82
 assert.equal(single.number,null,"A single read must not be trusted");
 assert.ok(source.includes('tessedit_char_whitelist:"0123456789"'),"Number pass must be digits-only");
 assert.ok(source.includes("numberRect"),"Number recognition must use its own calibrated selection");
-assert.ok(source.includes('for(const mode of ["7","8"])'),"Number OCR must use word/line segmentation only");
+assert.ok(source.includes('for(const mode of ["7","8","13","6"])'),"Number OCR must use word/line segmentation only");
 assert.ok(source.includes("recognizeRumblePip(worker,image,rect,digitRect)"),"PIP name and number crops must be independent");
 assert.ok(source.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'),"Name pass must include letters");
 assert.ok(!source.includes('raw.replace(/[gG]/g,"9")'),"No letter-to-digit substitutions allowed");
@@ -66,3 +67,8 @@ assert.equal(call('(()=>{const a=[];mergeRumbleEntrant(a,"CM Punk",10,100);retur
 assert.equal(call('(()=>{const a=[{name:"CM Punk",status:"Waiting"}];mergeRumbleEntrant(a,"CM Punk",10,100);return a[0].entryNumber})()'),10);
 assert.ok(source.includes("updateRumbleEntryDesk();refreshRumbleTracker"));
 console.log("Entrant registration and elimination retention checks passed.");
+assert.equal(call('rumbleEntrantText([{name:"CM Punk",entryNumber:10},{name:"Axiom",entryNumber:9}])'),"Axiom\nCM Punk","Live list uses actual entry order");
+assert.equal(call('(()=>{let events=0;const input={value:"",dispatchEvent(){events++}};syncRumbleList(input,[{name:"CM Punk",entryNumber:10}],null);return events})()'),1,"Registration must notify selected portrait renderer");
+assert.equal(call('(()=>{let events=0;const input={value:"",dispatchEvent(){events++}};syncRumbleList(input,[{name:"CM Punk",entryNumber:10}],input);return events})()'),0,"Do not interrupt an active editor");
+assert.ok(source.indexOf('id="pr-entry-desk"')<source.indexOf('class="rumble-scanner"'),"Live tracker is above diagnostics");
+console.log("Live entrant list synchronization checks passed.");
