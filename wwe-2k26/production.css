@@ -63,3 +63,17 @@
 @media(min-width:1180px){#producer .rl-rumble-toolbar{position:sticky;top:64px;z-index:9;box-shadow:0 4px 12px #0005}}
 @media(max-width:1000px){#control.rl-rumble-workspace{padding:12px}#producer .rl-rumble-grid{grid-template-columns:minmax(0,1fr)}#producer .rl-rumble-grid .pr-active-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#producer .rl-review-list{max-height:unset}}
 @media(max-width:620px){#producer .rl-rumble-grid .pr-active-row,#producer .rl-rumble-side .fields{grid-template-columns:1fr}#producer .rl-rumble-actions button,#producer .rl-replay-actions button{flex:1 1 44%}}
+
+/* 4.11.5 — one-click elimination credits */
+#producer #pr-credit-desk{scroll-margin-top:265px;margin:10px 0;padding:10px;border:1px solid #485366;border-radius:6px;background:#121923}
+#producer #pr-credit-desk h2{margin:0 0 5px;display:flex;align-items:center;gap:8px}
+#producer .rl-credit-count{font-size:12px;background:#303b4d;padding:3px 8px;border-radius:12px}
+#producer #pr-credit-desk>p{font-size:12px;margin:4px 0}
+#producer #pr-credit-queue{max-height:320px;overflow:auto;overscroll-behavior:contain}
+#producer .rl-credit-card{padding:9px 10px;margin:6px 0;border-left-color:#e9a450}
+#producer .rl-credit-card p{font-size:12px;margin:5px 0}
+#producer .rl-credit-buttons{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#producer .rl-credit-buttons button{font-size:13px;padding:8px;margin:0;min-height:36px}
+#producer .rl-credit-card>button{font-size:12px;padding:6px 8px}
+#producer .rl-credit-card details{padding:6px 8px;margin:6px 0}
+@media(max-width:1000px){#producer #pr-credit-desk{scroll-margin-top:80px}#producer #pr-credit-queue{max-height:unset}}

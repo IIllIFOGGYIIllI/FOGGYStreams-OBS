@@ -185,3 +185,9 @@ assert.equal(call('rumbleCaptureEpisode(3,28000,{id:"capture-3-24000",at:25000})
 assert.equal(call('rumbleCaptureEpisode(3,40000,{id:"capture-3-24000",at:28000}).id'),"capture-3-40000","Later episode receives a new ID");
 assert.ok(!source.includes('"capture-"+Math.floor(at/5000)'));
 console.log("Elimination review and replay episode deduplication passed.");
+assert.equal(call('rumbleCreditPending([{name:"A",status:"Eliminated",eliminationOrder:1},{name:"B",status:"Eliminated",eliminationOrder:2,eliminatedBy:"C",eliminationCreditEstimated:true},{name:"C",status:"In Ring"},{name:"D",status:"Eliminated",eliminatedBy:"C"},{name:"E",status:"Eliminated",eliminationCreditDeferred:true}]).map(v=>v.x.name).join(",")'),"B,A");
+assert.equal(call('rumbleCreditChoices([{name:"A",status:"Eliminated",eliminationCapturedAt:2000,eliminationCreditHints:[{name:"B",count:3}]},{name:"B",status:"In Ring",enteredAt:1000},{name:"C",status:"Eliminated",eliminatedAt:1500},{name:"D",status:"In Ring",enteredAt:3000},{name:"E",status:"Waiting"}],0).map(v=>v.x.name+":"+v.preferred).join(",")'),"B:true,C:false,D:false");
+assert.equal(call('(()=>{let a=[{name:"A",status:"Eliminated",eliminatedBy:"B",eliminationCreditEstimated:true},{name:"B",status:"In Ring",elims:1}];assignRumbleEliminationCredit(a,0,1);return a[1].elims+":"+a[0].eliminationCreditEstimated})()'),"1:false");
+assert.ok(source.includes('recordHudElimination(key,guess,!!guess,{at:now,observations:'));
+assert.ok(source.includes('saveRumbleQuickCredit(i,v.i,x.name,v.x.name)'));
+console.log("One-click elimination credit queue, candidate ranking and idempotent confirmation passed.");
