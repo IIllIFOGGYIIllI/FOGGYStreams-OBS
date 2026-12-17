@@ -56,3 +56,6 @@
  .tv-bracket-match.final .tv-bracket-entrant b{font-size:19px}
  .tv-bracket-label{font-size:15px}
 }
+
+/* Live Rumble statistics: wider leader panel for names and ties */
+.tv-rumble-bar>div.tv-rumble-leader{flex:2.35;gap:3px;text-align:center}.tv-rumble-bar .tv-rumble-leader-name{font:800 25px/1.08 "Segoe UI",Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-transform:uppercase}.tv-rumble-leader-count{font-size:15px;font-weight:800;color:#dce8ff;text-transform:uppercase;letter-spacing:1px}
