@@ -30,7 +30,7 @@ assert.ok(source.includes('tessedit_char_whitelist:"0123456789"'),"Number pass m
 assert.ok(source.includes("numberRect"),"Number recognition must use its own calibrated selection");
 assert.ok(source.includes('for(const mode of ["7","8"])'),"Number OCR must use word/line segmentation only");
 assert.ok(source.includes("recognizeRumblePip(worker,image,rect,digitRect)"),"PIP name and number crops must be independent");
-assert.ok(source.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'),"Name pass must be letters-only");
+assert.ok(source.includes('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'),"Name pass must include letters");
 assert.ok(!source.includes('raw.replace(/[gG]/g,"9")'),"No letter-to-digit substitutions allowed");
 assert.ok(!source.includes("reconcileRumbleEntryNumber"),"Entry sequence must not invent a number");
 assert.equal(call('rumblePixelBounds({x:0.75,y:0.1,w:0.004,h:0.015},1920,1080).w'),8,"Single-digit selection must preserve source pixels");
