@@ -25,3 +25,41 @@
 
 /* 4.10.5 — compact live Rumble elimination controls */
 #producer .pr-active-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:12px;border-left-color:#559c75;padding:9px 12px}#producer .pr-active-identity{min-width:0}#producer .pr-active-identity small{margin:3px 0 0}#producer .pr-elim-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}#producer .pr-elim-controls label{margin:0;font-size:12px}#producer .pr-elim-controls select{display:block;width:100%;margin:4px 0 0;min-width:0}#producer .pr-elim-controls button{margin:0;white-space:nowrap}#producer #pr-entry-desk details{margin:10px 0}#producer #pr-entry-desk summary{cursor:pointer;padding:9px 0;font-weight:700}#producer .pr-history-row{border-left-color:#637083;padding:8px 12px}@media(max-width:740px){#producer .pr-active-row{grid-template-columns:1fr;gap:6px}}
+
+/* 4.11.3 — live-first Royal Rumble workspace */
+#control.rl-rumble-workspace{max-width:1600px;padding:16px 22px}
+#producer .rl-monitor-disclosure{margin:10px 0;scroll-margin-top:80px}
+#producer .rl-monitor-disclosure>.p-monitor{margin:10px 0 0}
+#producer .rl-rumble-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(350px,1fr);gap:14px;align-items:start}
+#producer .rl-rumble-grid>div{min-width:0}
+#producer .rl-rumble-grid section{margin:0 0 12px;padding:14px;min-width:0}
+#producer .rl-rumble-toolbar{padding:12px 14px;margin:8px 0 14px;background:#141b27;border:1px solid #465268;border-left:4px solid #d90b23;border-radius:8px}
+#producer .rl-rumble-toolbar h2{font-size:19px;margin:0 0 8px}
+#producer .rl-rumble-actions,#producer .rl-replay-actions{display:flex;flex-wrap:wrap;gap:6px}
+#producer .rl-rumble-actions button,#producer .rl-replay-actions button{margin:0;min-height:40px;flex:1 1 auto}
+#producer .rl-rumble-toolbar #pr-live-summary{margin:6px 0;padding:8px 10px;font-weight:700}
+#producer .rl-rumble-toolbar #prs-auto-status{margin:8px 0 0;font-size:13px}
+#producer .rl-rumble-grid #pr-desk-count{display:none}
+#producer .rl-rumble-grid h2{font-size:18px;margin:8px 0}
+#producer .rl-rumble-grid #pr-entry-desk>h2:not(:first-child){margin-top:12px}
+#producer .rl-rumble-grid #pr-entry-desk>p{font-size:13px;margin:5px 0}
+#producer .rl-rumble-grid .pr-active-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+#producer .rl-rumble-grid .pr-elim-controls select{font-size:13px;padding:8px}
+#producer .rl-rumble-grid .pr-elim-controls button{font-size:13px;padding:8px}
+#producer .rl-rumble-grid #pr-elim-mode{font-size:14px}
+#producer .rl-review-list{max-height:480px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#producer .rl-review-list:empty{display:none}
+#producer .rl-review-list .p-tmatch{padding:9px 10px}
+#producer .rl-review-list [data-guess-frames]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:center}
+#producer .rl-review-list [data-guess-frames] img{width:100%!important;margin:0!important}
+#producer .rl-review-list [data-guess-frames] p{font-size:11px;margin:0}
+#producer .rl-rumble-side #pr-replay-director{padding:0;background:transparent;border:0}
+#producer .rl-rumble-side #pr-replay-director>details{margin:0;padding:14px;background:#1c222d}
+#producer .rl-rumble-side #pr-replay-director>details>summary{font-size:18px}
+#producer .rl-rumble-side .fields{grid-template-columns:1fr 1fr;gap:10px}
+#producer .rl-match-setup>section{margin:10px 0;padding:14px}
+#producer .rl-workspace-fold>summary{padding:4px 0}
+#control.rl-rumble-workspace #ppage{scroll-margin-top:80px}
+@media(min-width:1180px){#producer .rl-rumble-toolbar{position:sticky;top:64px;z-index:9;box-shadow:0 4px 12px #0005}}
+@media(max-width:1000px){#control.rl-rumble-workspace{padding:12px}#producer .rl-rumble-grid{grid-template-columns:minmax(0,1fr)}#producer .rl-rumble-grid .pr-active-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#producer .rl-review-list{max-height:unset}}
+@media(max-width:620px){#producer .rl-rumble-grid .pr-active-row,#producer .rl-rumble-side .fields{grid-template-columns:1fr}#producer .rl-rumble-actions button,#producer .rl-replay-actions button{flex:1 1 44%}}
