@@ -55,8 +55,8 @@ console.log("Rumble OCR regression tests passed: calibrated geometry, capture ma
 
 const complete='{present:true,candidate:{name:"CM Punk",number:10,matchScore:1},confidence:85,nameVotes:2,numberReads:[{number:10,confidence:82},{number:10,confidence:84}]}';
 assert.equal(call('rumbleRegistrationDecision('+complete+',1)'),true,"Strong agreement registers immediately");
-assert.equal(call('rumbleRegistrationDecision({...'+complete+',confidence:50},1)'),false);
-assert.equal(call('rumbleRegistrationDecision({...'+complete+',confidence:50},2)'),true);
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',confidence:50,numberReads:[{number:10,confidence:50},{number:10,confidence:50}]},1)'),false);
+assert.equal(call('rumbleRegistrationDecision({...'+complete+',confidence:50,numberReads:[{number:10,confidence:50},{number:10,confidence:50}]},2)'),true);
 assert.equal(call('rumbleRegistrationDecision({...'+complete+',nameVotes:1},2)'),false);
 assert.equal(call('rumbleRegistrationDecision({...'+complete+',numberReads:[{number:10,confidence:82}]},2)'),false);
 assert.equal(call('rumbleRegistrationDecision({...'+complete+',present:false},2)'),false);
@@ -83,3 +83,13 @@ assert.equal(call('rumbleStarterSource([{inputName:"Camera"},{inputName:"PS5"}],
 assert.equal(call('rumbleStarterSource([{inputName:"Camera"}],"")'),"");
 assert.ok(source.includes('id="prstarter-start"'));
 console.log("Starting entrant workflow and safe source selection passed.");
+const booker='{present:true,candidate:{name:"Booker T",number:3,matchScore:1},confidence:25,nameVotes:2,numberReads:[{number:3,confidence:68,mode:"7"},{number:3,confidence:78,mode:"8"}]}';
+assert.equal(call('rumbleRegistrationDecision('+booker+',1)'),true,"Strong matching digit reads plus exact agreeing names must register despite low name confidence");
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',numberReads:[{number:3,confidence:25},{number:3,confidence:25}]},1)'),false,"Weak numbers need another frame");
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',numberReads:[{number:3,confidence:25},{number:3,confidence:25}]},2)'),true);
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',numberReads:[{number:3,confidence:90},{number:3,confidence:90},{number:8,confidence:80}]},2)'),false,"Conflicting number evidence must not register");
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',confidence:19},2)'),false);
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',nameVotes:1},2)'),false);
+assert.equal(call('rumbleRegistrationDecision({...'+booker+',candidate:{name:"Booker T",number:3,matchScore:.95}},2)'),false);
+assert.equal(call('(()=>{const a=prepareRumbleStarters([],"Crush","Cruz Del Toro",100).list;const scan='+booker+';if(rumbleRegistrationDecision(scan,1))mergeRumbleEntrant(a,scan.candidate.name,scan.candidate.number,200);return a.map(x=>x.entryNumber+":"+x.name).join("|")})()'),"1:Crush|2:Cruz Del Toro|3:Booker T");
+console.log("Low-confidence exact agreement regression checks passed.");
