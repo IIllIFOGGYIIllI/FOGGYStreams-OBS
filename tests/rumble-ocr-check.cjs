@@ -117,3 +117,8 @@ assert.equal(call('rumbleEliminationIdentity([{name:"Rosey",status:"Eliminated"}
 assert.equal(call('rumbleEliminationIdentity([{name:"Rosey",status:"In Ring"}],[{name:"Rosey",confidence:80}])'),null);
 assert.ok(source.includes('if(!scan.present){try{await scanRumbleEliminations'),"Entrant banners retain priority");
 console.log("Elimination marker and identity guard checks passed.");
+assert.equal(call('(()=>{const a=[{name:"Rosey",status:"Eliminated",elims:0},{name:"Erik",status:"Eliminated",elims:1},{name:"Crush",status:"In Ring",elims:0}];assignRumbleEliminationCredit(a,0,1);assignRumbleEliminationCredit(a,0,1);return a[1].elims})()'),2,"Credit is not counted twice");
+assert.equal(call('(()=>{const a=[{name:"Rosey",status:"Eliminated",eliminatedBy:"Erik"},{name:"Erik",status:"Eliminated",elims:1},{name:"Crush",status:"In Ring",elims:0}];assignRumbleEliminationCredit(a,0,2);return [a[0].eliminatedBy,a[1].elims,a[2].elims].join(",")})()'),"Crush,0,1","Correction transfers credit exactly once");
+assert.equal(call('(()=>{const a=[{name:"Rosey",status:"Eliminated",eliminatedBy:"Erik"},{name:"Erik",status:"Eliminated",elims:1}];assignRumbleEliminationCredit(a,0,null);return a[1].elims})()'),0);
+assert.equal(call('(()=>{try{assignRumbleEliminationCredit([{name:"Rosey",status:"Eliminated"}],0,0);return false}catch{return true}})()'),true);
+console.log("Retrospective elimination credit checks passed.");
