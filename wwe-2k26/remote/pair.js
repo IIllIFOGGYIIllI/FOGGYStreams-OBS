@@ -22,8 +22,67 @@ function rlQuickPair({base,onStatus,onChannel,onOffer=()=>{},onApproval=()=>{},P
 function reset(){epoch++;clearTimeout(expiry);clearTimeout(deadline);expiry=deadline=null;const c=conn,p=peer;conn=peer=adapter=null;proof="";role="";if(c)c.close();if(p)p.destroy();onApproval("");onOffer("");onChannel(null)}
 function fail(message){reset();onStatus(message)}
 function finish(c){clearTimeout(expiry);clearTimeout(deadline);expiry=deadline=null;onApproval("");onOffer("");adapter=rlPairAdapter(c);onChannel(adapter);onStatus("Paired")}
-function watch(c,token){c.on("close",()=>{if(token===epoch&&conn===c)fail("Phone disconnected. Pair again if needed.")});c.on("error",e=>{if(token===epoch&&conn===c)fail(e.message||"Pairing connection failed")});c.on("data",data=>{if(token!==epoch||conn!==c)return;if(adapter){if(typeof data==="string")adapter.onmessage?.({data});return}if(role==="host"&&data?.type==="hello"&&data.v===1&&rlPairVerify(data.verify)&&!proof){proof=data.verify;onApproval(proof);onStatus("Compare the verification code on your phone, then approve.");return}if(role==="phone"&&data?.type==="approved"&&data.v===1&&data.verify===proof){finish(c);return}if(data?.type==="rejected"){fail("Pairing declined on PC");return}if(typeof data==="string"||data?.type!=="hello")fail("Unexpected pairing message")})}
-async function start(kind,raw){reset();const token=epoch;role=kind;const code=kind==="host"?rlPairHex(6):rlPairCode(raw);if(!code){fail("Enter the 12-character PC pairing code.");return}onStatus("Connecting to pairing service…");try{if(!PeerClass)await rlPairLibrary(new URL("vendor/peerjs.min.js",base).href,()=>typeof window.Peer==="function");if(token!==epoch)return;const PeerCtor=PeerClass||window.Peer;const options={secure:true,config:{iceServers:[]},debug:0};const p=kind==="host"?new PeerCtor(rlPairPeerId(code),options):new PeerCtor(options);peer=p;deadline=setTimeout(()=>{if(token===epoch)fail("Pairing timed out. Check Wi-Fi and try again.")},30000);p.on("error",e=>{if(token===epoch&&!adapter)fail(e.message||"Pairing service unavailable")});p.on("open",()=>{if(token!==epoch)return;clearTimeout(deadline);if(kind==="host"){onOffer(code);onStatus("Scan QR or enter the code on your phone.");expiry=setTimeout(()=>{if(token===epoch&&!adapter)fail("Pairing code expired. Create a new code.")},180000)}else{const c=p.connect(rlPairPeerId(code),{reliable:true});conn=c;watch(c,token);deadline=setTimeout(()=>{if(token===epoch&&!adapter)fail("PC approval timed out. Create a new pairing code.")},90000);c.on("open",()=>{if(token!==epoch||conn!==c)return;proof=rlPairHex(3);c.send({v:1,type:"hello",verify:proof});onStatus("Verification code: "+proof+" — approve the same code on your PC.")})}});p.on("connection",c=>{if(token!==epoch||kind!=="host"||conn||adapter){c.close();return}conn=c;watch(c,token);deadline=setTimeout(()=>{if(token===epoch&&!adapter)fail("Phone approval timed out. Create a new code.")},90000)})}catch(e){if(token===epoch)fail(e.message)}}
+function watch(c,token){c.on("close",()=>{if(token===epoch&&conn===c)fail("Phone disconnected. Pair again if needed.")});c.on("error",e=>{if(token===epoch&&conn===c)fail(e.message||"Pairing connection failed")});c.on("data",data=>{if(token!==epoch||conn!==c)return;if(adapter){if(typeof data==="string")adapter.onmessage?.({data});return}if(role==="host"&&data?.type==="hello"&&data.v===1&&rlPairVerify(data.verify)&&!proof){proof=data.verify;timeStage(token,90000,"Phone approval timed out. Pair again and approve the matching code here.");onApproval(proof);onStatus("Compare the verification code on your phone, then approve.");return}if(role==="phone"&&data?.type==="approved"&&data.v===1&&data.verify===proof){finish(c);return}if(data?.type==="rejected"){fail("Pairing declined on PC");return}if(typeof data==="string"||data?.type!=="hello")fail("Unexpected pairing message")})}
+function timeStage(token,ms,message){
+  clearTimeout(deadline);
+  deadline=setTimeout(()=>{if(token===epoch&&!adapter)fail(message)},ms);
+}
+function pairError(e){
+  if(e?.type==="peer-unavailable")return "PC pairing code not found. Keep the control room open and create a fresh code.";
+  if(["network","server-error","socket-error","socket-closed","disconnected"].includes(e?.type))return "Lost contact with the pairing service. Check your internet connection and try again.";
+  if(e?.type==="webrtc")return "Could not open a direct phone-to-PC connection. Check that both devices are on the same Wi-Fi.";
+  if(e?.type==="unavailable-id")return "Could not reserve this pairing code. Create a new one.";
+  return e?.message||"Pairing service unavailable. Try again.";
+}
+async function start(kind,raw){
+  reset();
+  const token=epoch;
+  role=kind;
+  const code=kind==="host"?rlPairHex(6):rlPairCode(raw);
+  if(!code){fail("Enter the 12-character PC pairing code.");return}
+  onStatus("Connecting to pairing service…");
+  try{
+    if(!PeerClass)await rlPairLibrary(new URL("vendor/peerjs.min.js",base).href,()=>typeof window.Peer==="function");
+    if(token!==epoch)return;
+    const PeerCtor=PeerClass||window.Peer;
+    const options={secure:true,config:{iceServers:[]},debug:0};
+    const p=kind==="host"?new PeerCtor(rlPairPeerId(code),options):new PeerCtor(options);
+    peer=p;
+    timeStage(token,30000,"Pairing service did not respond. Check your internet connection and try again.");
+    p.on("error",e=>{if(token===epoch&&!adapter)fail(pairError(e))});
+    p.on("open",()=>{
+      if(token!==epoch)return;
+      clearTimeout(deadline);deadline=null;
+      if(kind==="host"){
+        onOffer(code);onStatus("Scan QR or enter the code on your phone.");
+        expiry=setTimeout(()=>{if(token===epoch&&!adapter)fail("Pairing code expired. Create a new code.")},180000);
+        return;
+      }
+      onStatus("Connecting directly to your PC…");
+      timeStage(token,30000,"Could not connect directly to your PC. Keep the control room open and check that both devices are on the same Wi-Fi.");
+      try{
+        const c=p.connect(rlPairPeerId(code),{reliable:true});
+        conn=c;watch(c,token);
+        const verify=()=>{
+          if(token!==epoch||conn!==c||proof)return;
+          proof=rlPairHex(3);
+          timeStage(token,90000,"No approval received from the PC. Pair again and approve the matching code on your PC.");
+          onStatus("Verification code: "+proof+" — approve the same code on your PC.");
+          try{c.send({v:1,type:"hello",verify:proof})}catch{fail("Direct connection dropped before verification. Pair again.")}
+        };
+        c.on("open",verify);
+        if(c.open)verify();
+      }catch(e){if(token===epoch)fail(pairError(e))}
+    });
+    p.on("connection",c=>{
+      if(token!==epoch||kind!=="host"||conn||adapter){c.close();return}
+      clearTimeout(expiry);expiry=null;
+      conn=c;watch(c,token);
+      onStatus("Phone found. Waiting for its verification code…");
+      timeStage(token,30000,"No verification code arrived from the phone. Keep both screens open and pair again.");
+    });
+  }catch(e){if(token===epoch)fail(pairError(e))}
+}
 return {host:()=>start("host"),phone:code=>start("phone",code),approve:()=>{if(role!=="host"||!conn?.open||!proof||adapter)return false;conn.send({v:1,type:"approved",verify:proof});finish(conn);return true},close:()=>{reset();onStatus("Disconnected")}}}
 
 function mountRingsideRemoteHost({host,getState,command}){const panel=document.createElement("details");panel.innerHTML='<summary>Android Remote — Pair Phone</summary><p>Keep this control room open and both devices on the same Wi-Fi.</p><p><a href="remote/" target="_blank" rel="noopener">Open Ringside Live Remote</a></p><button type="button" class="primary" data-r="quick">Create Pairing Code / QR</button><div data-r="quick-box" hidden><p>Scan with your Android camera, or enter this code in the installed app:</p><strong data-r="code" style="font-size:22px;letter-spacing:2px"></strong><div data-r="qr" style="margin:12px 0"></div><p><a data-r="link" href="remote/" target="_blank" rel="noopener">Open pairing link</a></p></div><button type="button" class="primary" data-r="approve" hidden>Approve Phone</button><details><summary>Manual Pairing (Fallback)</summary><button type="button" data-r="offer">Create PC Offer</button><label>PC Offer<textarea readonly rows="2" data-r="out"></textarea></label><button type="button" data-r="copy">Copy Offer</button><label>Phone Answer<textarea rows="2" data-r="in"></textarea></label><button type="button" data-r="finish">Complete Pairing</button></details><button type="button" data-r="close">Disconnect Phone</button><p role="status" data-r="status">Not paired.</p>';host.append(panel);const $=n=>panel.querySelector('[data-r="'+n+'"]');let channel=null,busy=false,seen=new Set();const status=m=>$("status").textContent=m;const send=data=>{if(channel?.readyState==="open")channel.send(JSON.stringify(data))};const publish=()=>{if(channel?.readyState==="open")try{send({v:1,type:"state",state:getState()})}catch(err){status(err.message)}};const bind=c=>{channel=c;seen=new Set();if(!c)return;c.onmessage=async ev=>{if(c!==channel||typeof ev.data!=="string"||ev.data.length>2000)return;let msg;try{msg=rlRemoteCommand(JSON.parse(ev.data))}catch{return}if(!msg||seen.has(msg.id))return;seen.add(msg.id);if(seen.size>200)seen.delete(seen.values().next().value);if(busy){send({v:1,type:"ack",id:msg.id,ok:false,message:"Another command is running"});return}busy=true;try{const result=await command(msg);if(c===channel)send({v:1,type:"ack",id:msg.id,ok:true,message:result||"Applied on PC"})}catch(err){if(c===channel)send({v:1,type:"ack",id:msg.id,ok:false,message:err.message})}finally{busy=false;publish()}};publish()};const peer=rlRemotePeer({onStatus:status,onChannel:bind}),base=new URL("remote/",location.href);let qrEpoch=0;const fast=rlQuickPair({base,onStatus:status,onChannel:bind,onOffer:async code=>{const token=++qrEpoch;$("quick-box").hidden=!code;$("code").textContent=code?code.match(/.{1,4}/g).join("-"):"";$("qr").replaceChildren();if(!code)return;const u=new URL(base);u.hash="pair="+code;$("link").href=u.href;try{await rlPairLibrary(new URL("vendor/qrcode.js",base).href,()=>typeof window.qrcode==="function");if(token!==qrEpoch)return;const q=window.qrcode(0,"M");q.addData(u.href);q.make();$("qr").innerHTML=q.createSvgTag(5,20)}catch(err){if(token===qrEpoch)status("QR unavailable; enter the displayed code instead.")}},onApproval:verify=>{$("approve").hidden=!verify;$("approve").textContent=verify?"Approve Phone — "+verify:"Approve Phone"}});$("quick").onclick=()=>{peer.close();fast.host()};$("approve").onclick=()=>fast.approve();setInterval(publish,1000);$("offer").onclick=async()=>{try{fast.close();$("out").value=await peer.offer();status("PC offer ready. Send it privately to your phone.")}catch(err){status(err.message)}};$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").value);status("Offer copied")}catch{$("out").select();status("Copy the selected offer manually")}};$("finish").onclick=async()=>{try{await peer.finish($("in").value);$("in").value="";$("out").value="";status("Connecting phone…")}catch(err){status(err.message)}};$("close").onclick=()=>{fast.close();peer.close();$("out").value=$("in").value=""};addEventListener("pagehide",()=>{fast.close();peer.close()});return {publish}}
