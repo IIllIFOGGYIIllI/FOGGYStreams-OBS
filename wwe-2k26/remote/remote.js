@@ -16,7 +16,7 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("answer-te
 $("disconnect").onclick=()=>{fast.close();peer.close();$("offer-text").value=$("answer-text").value="";$("pair").open=true};
 document.querySelectorAll("[data-command]").forEach(b=>b.onclick=()=>send(b.dataset.command,b.dataset.command==="replay-play"?{clip:$("clips").value}:{}));
 $("clips").onchange=()=>{signature="";render()};setInterval(()=>{if(pending&&Date.now()-pending.at>20000){pending=null;status("PC response timed out. Check the actual state before retrying.");}render()},750);
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();install=e;$("install").hidden=false});$("install").onclick=async()=>{if(install){await install.prompt();install=null;$("install").hidden=true}};addEventListener("appinstalled",()=>{$("install").hidden=true});if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(e=>status("App cache unavailable: "+e.message));render();
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();install=e;$("install").hidden=false});$("install").onclick=async()=>{if(install){await install.prompt();install=null;$("install").hidden=true}};addEventListener("appinstalled",()=>{$("install").hidden=true});if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(e=>status("App cache unavailable: "+e.message));render();
 
 const incoming=rlPairCode(new URLSearchParams(location.hash.slice(1)).get("pair"));if(incoming){history.replaceState(null,"",location.pathname+location.search);$("pair-code").value=incoming;fast.phone(incoming)}
 addEventListener("pagehide",()=>{fast.close();peer.close()});
