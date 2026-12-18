@@ -47,6 +47,13 @@ jobs:
           mkdir -p dist
           cp index.html manifest.webmanifest sw.js dist/
           cp -R assets gta-vi wwe-2k26 downloads dist/
+          mkdir -p dist/wwe-2k26/remote/vendor
+          npm pack peerjs@1.5.5 --pack-destination /tmp --silent
+          npm pack qrcode-generator@1.4.4 --pack-destination /tmp --silent
+          tar -xOf /tmp/peerjs-1.5.5.tgz package/dist/peerjs.min.js > dist/wwe-2k26/remote/vendor/peerjs.min.js
+          tar -xOf /tmp/qrcode-generator-1.4.4.tgz package/qrcode.js > dist/wwe-2k26/remote/vendor/qrcode.js
+          test -s dist/wwe-2k26/remote/vendor/peerjs.min.js
+          test -s dist/wwe-2k26/remote/vendor/qrcode.js
           touch dist/.nojekyll
           test -s dist/gta-vi/index.html
           test -s dist/wwe-2k26/index.html
