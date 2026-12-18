@@ -32,6 +32,10 @@ jobs:
           node --check wwe-2k26/arena.js
           node --check wwe-2k26/replay.js
           node tests/replay-check.cjs
+          node --check wwe-2k26/remote/pair.js
+          node --check wwe-2k26/remote/remote.js
+          node --check wwe-2k26/remote/sw.js
+          node tests/remote-check.cjs
           node --check wwe-2k26/production.js
           node --check wwe-2k26/tv.js
           node --check wwe-2k26/roster.js
