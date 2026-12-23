@@ -1,0 +1,46 @@
+{
+  "theme": {
+    "type": "dropdown",
+    "label": "Visual Theme",
+    "value": "ringside",
+    "options": {
+      "ringside": "Ringside Live",
+      "vice": "GTA VI / Vice City",
+      "studio": "FOGGYStreams / Studio"
+    }
+  },
+  "platform": {
+    "type": "dropdown",
+    "label": "Streaming Platform",
+    "value": "youtube",
+    "options": {
+      "youtube": "YouTube",
+      "twitch": "Twitch"
+    }
+  },
+  "seconds": {
+    "type": "slider",
+    "label": "Alert Duration (Seconds)",
+    "value": 7,
+    "min": 3,
+    "max": 20,
+    "step": 1
+  },
+  "sound": {
+    "type": "sound-input",
+    "label": "Optional Alert Sound",
+    "value": ""
+  },
+  "volume": {
+    "type": "slider",
+    "label": "Sound Volume (%)",
+    "value": 35,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "widgetDuration": {
+    "type": "hidden",
+    "value": 0
+  }
+}

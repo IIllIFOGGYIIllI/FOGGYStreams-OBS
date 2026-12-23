@@ -36,6 +36,8 @@ jobs:
           node --check wwe-2k26/remote/remote.js
           node --check wwe-2k26/remote/sw.js
           node tests/remote-check.cjs
+          node --check alerts/widget.js
+          node tests/alert-check.cjs
           node --check wwe-2k26/production.js
           node --check wwe-2k26/tv.js
           node --check wwe-2k26/roster.js
@@ -46,7 +48,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html manifest.webmanifest sw.js dist/
-          cp -R assets gta-vi wwe-2k26 downloads dist/
+          cp -R assets gta-vi wwe-2k26 downloads alerts dist/
           mkdir -p dist/wwe-2k26/remote/vendor
           npm pack peerjs@1.5.5 --pack-destination /tmp --silent
           npm pack qrcode-generator@1.4.4 --pack-destination /tmp --silent
