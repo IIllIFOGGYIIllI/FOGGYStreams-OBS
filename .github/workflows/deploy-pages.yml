@@ -40,6 +40,7 @@ jobs:
           node tests/alert-check.cjs
           node tests/championship-check.cjs
           node tests/broadcast-audio-check.cjs
+          node tests/standby-check.cjs
           node --check wwe-2k26/production.js
           node --check wwe-2k26/tv.js
           node --check wwe-2k26/roster.js
