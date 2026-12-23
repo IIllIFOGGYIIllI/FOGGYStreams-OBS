@@ -1,4 +1,4 @@
-const cacheName="ringside-shell-v5-review-1";
+const cacheName="ringside-shell-v5-review-2";
 const shell=["./","scenes.js","index.html","desk.js","arena.js","production.js","obs-sync.js","roster-generated.js","roster.js","tv.js","remote.js","arena.css","production.css","tv.css","desk.css","ringside-mark.svg","ringside-logo-master.svg","studio.html","studio.js","studio.css","rehearsal.html","manifest.webmanifest"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("ringside-shell-")&&key!==cacheName).map(key=>caches.delete(key))))));
