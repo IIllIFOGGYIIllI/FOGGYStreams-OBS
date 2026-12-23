@@ -36,6 +36,7 @@ jobs:
           node --check wwe-2k26/remote/remote.js
           node --check wwe-2k26/remote/sw.js
           node tests/remote-check.cjs
+          python3 tests/lan-helper-check.py
           node --check alerts/widget.js
           node tests/alert-check.cjs
           node tests/championship-check.cjs
