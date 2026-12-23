@@ -61,3 +61,50 @@
 .tv-rumble-bar>div.tv-rumble-leader{flex:2.35;gap:3px;text-align:center}.tv-rumble-bar .tv-rumble-leader-name{font:800 25px/1.08 "Segoe UI",Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-transform:uppercase}.tv-rumble-leader-count{font-size:15px;font-weight:800;color:#dce8ff;text-transform:uppercase;letter-spacing:1px}
 
 .tv-event-list.tv-event-extended{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:10px;top:280px;bottom:90px;align-content:center}.tv-event-extended .tv-event-row{min-height:0;padding:10px 13px;gap:12px}.tv-event-extended .tv-event-row strong{font-size:23px;line-height:1.15}.tv-event-extended .tv-event-row span{font-size:18px;line-height:1.22}.tv-event-extended .tv-event-row em{font-size:15px}.tv-event-extended .tv-event-row>b{font-size:30px}
+
+
+/* 4.13.0 — broadcast presentation, 1920 × 1080 safe areas. */
+.tv-match-show .tv-card-heading{position:absolute;top:100px;left:85px;right:85px;height:146px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;text-align:center;z-index:4}
+.tv-compact-logo{height:72px;width:220px;object-fit:contain;display:block;filter:drop-shadow(0 4px 8px #000)}
+.tv-compact-brand{font-weight:900;font-size:32px;color:var(--tv-hi)}
+.tv-card-heading small,.tv-bracket-logo>small{font:700 18px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#dce0e9}
+.tv-card-heading h1{margin:0;font:900 italic 45px/1.08 Impact,"Arial Black",sans-serif;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere;color:#fff;text-shadow:0 4px 14px #000}
+.tv-match-show .tv-portraits{top:255px;bottom:205px;left:85px;right:85px;gap:16px;align-items:stretch}
+.tv-match-show .tv-portraits.n2{left:85px;right:85px;gap:190px;top:255px}
+.tv-match-show .tv-portraits.n2 .tv-figure{left:0;right:0;bottom:84px}
+.tv-match-show .tv-portraits.n2 .tv-figure img{width:100%;height:100%;object-fit:contain}
+.tv-match-show .tv-card-entrant{height:100%;min-width:0;min-height:0;animation:rl-card-in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(150ms + var(--entry-delay))}
+.tv-match-show .tv-card-entrant .tv-person{animation:none;height:100%;min-height:0}
+.tv-match-show .tv-name{min-height:82px;display:flex;align-items:center;justify-content:center;padding:9px 12px;font-size:40px;line-height:1.08}
+.tv-match-show .tv-portraits.n2 .tv-name{font-size:54px}
+.tv-match-show .tv-portraits.multi-grid{top:255px;bottom:205px;left:95px;right:95px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px 20px}
+.tv-match-show .tv-portraits.multi-grid.n5,.tv-match-show .tv-portraits.multi-grid.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv-match-show .tv-portraits.multi-grid .tv-name{font-size:29px;min-height:54px;padding:5px 8px}
+.tv-match-show .tv-portraits.multi-grid .tv-figure{inset:0 0 54px}
+.tv-match-show .tv-versus{top:49%;font-size:84px}
+.tv-match-show .tv-match-meta{bottom:125px;left:85px;right:85px;padding:13px 25px;min-height:65px;font-size:25px;letter-spacing:1px;line-height:1.15}
+.tv-match-show .tv-pending-person .tv-name{font-size:34px;color:#e6e9ef;background:#222a36;border-color:#848b99}
+.tv-rundown-progress{position:absolute;bottom:76px;left:85px;right:85px;display:grid;grid-template-columns:230px minmax(0,1fr) 270px;align-items:center;gap:20px;color:#f1f3f7;font-size:18px;letter-spacing:1px;font-weight:800}
+.tv-rundown-progress>div{display:flex;gap:5px;height:5px}.tv-rundown-progress i{flex:1;background:#69717e55}.tv-rundown-progress i.filled{background:var(--tv-a)}.tv-rundown-progress>span{text-align:right}
+.tv-card-wipe{position:absolute;inset:0;z-index:8;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#080a0d 20% 35%,var(--tv-a) 35% 49%,#e0e4ec 49% 50%,#090b10 50% 67%,transparent 67%);transform:translateX(120%);animation:rl-card-wipe .68s cubic-bezier(.4,0,.3,1) both}
+@keyframes rl-card-wipe{0%{transform:translateX(-115%)}100%{transform:translateX(120%)}}
+@keyframes rl-card-in{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.tv-rundown-open-copy{position:absolute;inset:150px 80px 125px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;animation:rl-card-in .55s both}
+.tv-rundown-open-copy img{width:670px;max-height:300px;object-fit:contain}.tv-rundown-open-copy small{font-size:27px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.tv-rundown-open-copy h1{margin:0;font:900 italic 70px/1.06 Impact,"Arial Black",sans-serif;text-transform:uppercase}.tv-rundown-open-copy span{padding:12px 34px;border-block:2px solid var(--tv-a);font-size:24px;letter-spacing:4px;font-weight:900}
+.tv-bracket-show .tv-bracket-logo{top:99px;left:100px;right:100px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tv-bracket-show .tv-bracket-logo h2{font:900 italic 39px/1.05 Impact,"Arial Black",sans-serif;margin:1px 0;color:var(--tv-hi);letter-spacing:.5px;max-width:100%}
+.tv-bracket-show .tv-bracket-board{top:335px;bottom:112px;left:76px;right:76px}
+.tv-bracket-show .tv-bracket-label{top:-44px;font-size:18px;letter-spacing:1px}
+.tv-bracket-show .tv-bracket-match-tag{height:31px;font-size:16px}
+.tv-bracket-show .tv-bracket-entrant{height:66px;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:3px 8px 3px 4px;position:relative}
+.tv-bracket-show .tv-bracket-avatar{width:54px;height:58px}
+.tv-bracket-show .tv-bracket-entrant b{font:900 italic 22px/1.05 "Arial Narrow","Segoe UI",Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.tv-bracket-show .tv-bracket-entrant small{position:absolute;right:7px;bottom:2px;font-size:9px}
+.tv-bracket-show .tv-bracket-entrant.is-winner b{padding-bottom:10px}
+.tv-bracket-show .tv-bracket-avatar i{display:grid}.tv-bracket-show .tv-bracket-avatar img:not([hidden])+i{display:none}
+.tv-bracket-show .tv-bracket-match.final .tv-bracket-entrant{height:73px}.tv-bracket-show .tv-bracket-match.final .tv-bracket-entrant b{font-size:25px}
+.tv-bracket-show .tv-bracket-champion{top:calc(50% + 105px);min-height:63px}
+.tv-result .tv-feature-copy{top:150px;bottom:130px;gap:17px}.tv-result .tv-feature-copy h1{font-size:86px;line-height:1.04}.tv-result .tv-feature-copy .tv-logo{margin-bottom:10px}.tv-result .tv-feature-copy .tv-logo strong{font-size:35px;line-height:1.1}.tv-result .tv-feature-strap{font-size:28px;line-height:1.2}
+.tv-vacant-emblem{position:absolute;inset:20% 11%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(140deg,#292d38,#12151d);border:3px solid var(--tv-hi);box-shadow:0 12px 30px #000a,0 0 55px #ffffff16;clip-path:polygon(10% 0,90% 0,100% 12%,100% 88%,90% 100%,10% 100%,0 88%,0 12%)}.tv-vacant-emblem img{height:105px;width:150px;object-fit:contain}.tv-vacant-emblem b{font:900 italic 85px Impact,sans-serif;color:#fff}.tv-vacant-emblem span{font-size:26px;letter-spacing:5px;font-weight:800;color:var(--tv-hi)}
+.tv-motion-reduced .tv-card-entrant,.tv-motion-reduced .tv-rundown-open-copy{animation:none}.tv-motion-reduced .tv-card-wipe{display:none}
+@media(prefers-reduced-motion:reduce){.tv-card-entrant,.tv-rundown-open-copy{animation:none!important}.tv-card-wipe{display:none!important}}

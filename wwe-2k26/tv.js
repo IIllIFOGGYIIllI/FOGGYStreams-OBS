@@ -1,5 +1,11 @@
 "use strict";
 const TV_ROSTER=rosterLibrary();
+
+const RL_RUNDOWN_OPEN=1600,RL_RUNDOWN_CARD=7000;
+function rlRundownMatches(p={}){return (p.matches||[]).filter(m=>m?.people?.length>=2||m?.rlWorldSlot);}
+function rlRundownIndex(count,started,now){if(count<=0)return -1;const ms=Math.max(0,now-started);return ms<RL_RUNDOWN_OPEN?-1:Math.min(count-1,Math.floor((ms-RL_RUNDOWN_OPEN)/RL_RUNDOWN_CARD))}
+function rlRundownPeople(m,p={}){if(!m.rlWorldSlot||m.people.length>=2)return m.people||[];const [r,i]=m.rlWorldSlot,br=p.bracket?.[r]?.[i]?.people;return [0,1].map(k=>{const v=br?.[k];return v&&v.name&&v.name!=="TBD"?v:{name:r===1?"Winner of QF "+(i*2+k+1):r===2?"Winner of SF "+(k+1):"TBD",pending:true}})}
+
 function tvGraphic(mode,s,frame,e){
  const params=new URLSearchParams(location.search),scene=params.get("scene");const demo=params.get("demo")==="1"&&scene!=="program"&&scene!=="preview";if(!demo&&!graphicReady(s.productionAir||{},mode))return "";
  let p=s.productionAir||{},m=p.match||{people:[],type:"",title:"",winner:"",method:""};
@@ -12,7 +18,7 @@ function tvGraphic(mode,s,frame,e){
  const pic=x=>x?.hidden?"":safe(x?.image||rosterPortrait(x?.name,p.roster||{}));
  const silhouette='<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M150 18C108 18 92 59 95 102L106 156 65 173Q17 202 10 398H290Q283 202 235 173L194 156 205 102C208 59 192 18 150 18Z" fill="#0a0b0e" stroke="#ffffff38" stroke-width="2"/></svg>';
  const photo=(x,alt="")=>{if(!x||x.hidden)return "";const a=portraitAttributes(x.name,p.roster||{},x.image).map(safe).filter(Boolean);return a.length?'<img src="'+e(a[0])+'" alt="'+e(alt)+'" data-candidates="'+e(JSON.stringify(a.slice(1)))+'" onerror="portraitError(this)">':""};
- const person=(x,cl="")=>{const name=x?.hidden?L("Mystery Superstar"):x?.name==="TBD"?L("TBD"):x?.name||L("TBD");return '<div class="tv-person '+cl+'"><div class="tv-figure">'+silhouette+photo(x)+(x?.hidden?'<b class="tv-question">?</b>':"")+'</div><div class="tv-name">'+e(name)+'</div></div>'};
+ const person=(x,cl="")=>{const name=x?.hidden?L("Mystery Superstar"):x?.name==="TBD"?L("TBD"):x?.name||L("TBD");return '<div class="tv-person '+cl+(x?.pending?" tv-pending-person":"")+'"><div class="tv-figure">'+silhouette+(x?.pending?"":photo(x))+(x?.hidden||x?.pending?'<b class="tv-question">?</b>':"")+'</div><div class="tv-name">'+e(name)+'</div></div>'};
  const style='style="--tv-a:'+ac+';--tv-bg:'+bg+';--tv-hi:'+hi+'"';
  const rl=theme===RINGSIDE_THEME;
  const logo=rl?'<div class="tv-logo rl-logo"><img class="rl-wordmark" src="'+RINGSIDE_LOGO+'" alt="Ringside Live">'+(event!==RINGSIDE_THEME?'<strong>'+e(event)+'</strong>':'')+'</div>':'<div class="tv-logo"><small>'+e(L("FOGGYStreams Presents"))+'</small><strong>'+e(event)+'</strong><span>'+e(L("WWE 2K26"))+'</span></div>';
@@ -20,10 +26,31 @@ function tvGraphic(mode,s,frame,e){
  const end='<div class="tv-footer"><span>'+e(L("FOGGYStreams"))+'</span><span>'+e(L("Universe Mode Broadcast"))+(demo?' / Demonstration':'')+'</span></div></div>';
  const meta=[m.format,m.type!=="Normal"?m.type:"",m.notes].filter(Boolean).join(" • ")||"Singles Match";
  if(mode==="intro"){const i=introConfig(c),preview=scene==="preview",seconds=i.duration;if(!preview&&p.introEnd&&Date.now()>=p.introEnd)return "";return '<div class="show-intro '+(i.motion==="Reduced"?"reduced":"")+(rl?" rl-intro":"")+'" data-intro-end="'+(Number(p.introEnd)||0)+'" style="--intro-time:'+seconds+'s;--tv-a:'+ac+';--tv-bg:'+bg+';--tv-hi:'+hi+'">'+(i.image?'<img class="intro-art" src="'+e(i.image)+'" onerror="this.hidden=true">':"")+'<div class="intro-beams"></div><div class="intro-sweep"></div><div class="intro-copy">'+(rl&&(i.presenter==="FOGGYStreams Presents"||!i.presenter)?"":'<div class="intro-presenter">'+e(i.presenter)+'</div>')+'<div class="intro-event">'+(rl?'<img class="rl-intro-logo" src="'+RINGSIDE_LOGO+'" alt="Ringside Live">'+(event!==RINGSIDE_THEME?'<div class="rl-intro-event">'+e(event)+'</div>':''):e(event))+'</div><div class="intro-tagline">'+e(i.tagline)+'</div></div><div class="intro-footer">'+e(i.footer)+'</div></div>'}
- if(mode==="match-card"||mode==="up-next"){if(mode==="up-next"){const n=(p.matches||[]).slice((p.active??-1)+1).find(x=>!x.winner&&x.people?.length>=2);if(!n)return start("Coming Up Next")+logo+'<div class="tv-empty">'+e(L("Match To Be Announced"))+'</div>'+end;m=n;}const a=m.people||[],cnt=a.length;const group=/tag|on [234]/i.test(m.format||"")&&!/triple|4-way|handicap|1 on/i.test(m.format||"")&&cnt%2===0;const versus=cnt===2||group;return start(mode==="up-next"?"Coming Up Next":m.main?"Main Event":"Tonight")+'<div class="tv-match-title">'+e(m.headline||m.title||L("Featured Match"))+'</div><div class="tv-portraits '+(versus?"opposed":"")+(cnt>=5&&!group?" multi-grid":"")+" n"+Math.min(8,cnt)+'" style="--count:'+Math.max(1,Math.min(8,cnt))+'">'+a.slice(0,8).map((x,i)=>person(x,(i<cnt/2?"left":"right")+(x.eliminated?" eliminated":""))).join("")+'</div>'+(versus?'<div class="tv-versus">VS</div>':"")+'<div class="tv-center-logo">'+logo+'</div><div class="tv-match-meta">'+e(m.strap||[m.type==="8-Superstar Free-For-All Elimination Match"?"":m.format,m.type!=="Normal"?m.type:"",m.notes].filter(Boolean).join(" • ")||L("Singles Match"))+'</div>'+end}
+
+ const compactBrand=rl?'<img class="tv-compact-logo" src="'+RINGSIDE_LOGO+'" alt="Ringside Live">':'<span class="tv-compact-brand">'+e(event)+'</span>';
+ const matchCard=(match,label,sequence=null)=>{
+  const people=sequence?rlRundownPeople(match,p):(match.people||[]),cnt=people.length;
+  const group=/tag|on [234]/i.test(match.format||"")&&!/triple|4-way|handicap|1 on/i.test(match.format||"")&&cnt%2===0,versus=cnt===2||group,grid=cnt>=5&&!group;
+  const title=match.headline||match.title||L("Featured Match"), detail=match.strap||[match.format,match.type!=="Normal"?match.type:"",match.notes].filter(Boolean).join(" • ")||L("Singles Match");
+  const status=match.winner?L("Complete"):match.main?L("Main Event"):match.rlWorldSlot&&match.people.length<2?"Awaiting Qualifiers":"";
+  return start(label,"tv-match-show"+(sequence?" tv-rundown":"")+(introConfig(c).motion==="Reduced"?" tv-motion-reduced":""))+
+  '<div class="tv-card-heading">'+compactBrand+'<small>'+e(event)+'</small><h1>'+e(title)+'</h1></div>'+
+  '<div class="tv-portraits '+(versus?"opposed ":"")+(grid?"multi-grid ":"")+'n'+Math.min(8,cnt)+'" style="--count:'+Math.max(1,Math.min(8,cnt))+'">'+people.slice(0,8).map((x,i)=>'<div class="tv-card-entrant" style="--entry-delay:'+(i*65)+'ms">'+person(x,(i<cnt/2?"left":"right")+(x.eliminated?" eliminated":""))+'</div>').join("")+'</div>'+
+  (versus?'<div class="tv-versus">VS</div>':"")+
+  '<div class="tv-match-meta">'+e(detail)+'</div>'+
+  (sequence?'<div class="tv-rundown-progress"><b>MATCH '+String(sequence.index+1).padStart(2,"0")+' / '+String(sequence.total).padStart(2,"0")+'</b><div>'+Array.from({length:sequence.total},(_,i)=>'<i class="'+(i<=sequence.index?"filled":"")+'"></i>').join("")+'</div><span>'+e(status||"Scheduled")+'</span></div>':"")+
+  '<div class="tv-card-wipe" aria-hidden="true"></div>'+end;
+ };
+ if(mode==="match-card"||mode==="up-next"){if(mode==="up-next"){const n=(p.matches||[]).slice((p.active??-1)+1).find(x=>!x.winner&&x.people?.length>=2);if(!n)return start("Coming Up Next")+logo+'<div class="tv-empty">'+e(L("Match To Be Announced"))+'</div>'+end;m=n;}return matchCard(m,mode==="up-next"?"Coming Up Next":m.main?"Main Event":"Tonight");}
  if(mode==="elimination"){const a=m.people||[],active=a.filter(x=>!x.eliminated),out=a.length-active.length,last=m.eliminations?.at(-1);return '<div class="tv-elim" '+style+'><div class="tv-elim-header">'+(rl?'<img class="rl-inline-mark" src="'+RINGSIDE_MARK+'" alt="RL">':'')+'<b>'+e(m.headline||m.title||m.type||"Elimination Match")+'</b><span>'+active.length+' Active / '+out+' Eliminated</span></div><div class="tv-elim-entrants">'+a.map(x=>'<div class="tv-elim-chip '+(x.eliminated?"out":"")+'">'+person(x)+'<small>'+e(x.eliminated?L("Eliminated"):L("Active"))+'</small></div>').join("")+'</div>'+(last?'<div class="tv-elim-last">'+e(L("Eliminated"))+': '+e(last.name)+'</div>':"")+'</div>'}
- if(mode==="match-result"||mode==="championship"||mode==="mystery-reveal"){let name=mode==="championship"?p.title?.holder||"Vacant":mode==="mystery-reveal"?p.reveal?.name||"Mystery Superstar":m.winner||"Result Pending";let subject=mode==="mystery-reveal"?p.reveal||{name,hidden:true}:mode==="match-result"?m.people?.find(x=>!x.hidden&&x.name===name)||{name}:{name,image:p.title?.image||""};let heading=mode==="championship"?(name==="Vacant"?"Vacant":"Champion"):mode==="mystery-reveal"?(subject.hidden?"Who Will It Be?":"Surprise Entrant"):"Winner";let strap=mode==="championship"?p.title?.name||s.championship:mode==="mystery-reveal"?"Mystery Superstar Reveal":m.title||m.type||"Match Result";return start(mode==="match-result"?"Official Result":mode==="championship"?"Championship Spotlight":"Mystery Superstar","tv-result")+ '<div class="tv-feature">'+person(subject)+'</div><div class="tv-feature-copy">'+logo+'<div class="tv-feature-tag">'+e(mode==="match-result"&&m.resultHeadline?m.resultHeadline:L(heading))+'</div><h1>'+e(L(name))+'</h1><div class="tv-feature-strap">'+e(mode==="match-result"&&m.resultStrap?m.resultStrap:L(strap))+'</div>'+(mode==="match-result"&&m.method?'<p>'+e(L("Victory By"))+' '+e(m.method)+'</p>':"")+'</div>'+end}
- if(mode==="event-card"){const list=(p.matches||[]).filter(x=>x.people?.length>=2||x.rlWorldSlot);if(list.length>8)return start("Tonight’s Match Card")+logo+'<div class="tv-event-list tv-event-extended">'+list.slice(0,12).map((x,i)=>'<div class="tv-event-row"><b>'+String(i+1).padStart(2,"0")+'</b><div><strong>'+e(x.rlWorldSlot?x.headline:x.title||x.headline||x.type)+'</strong><span>'+e(x.rlWorldSlot&&x.people.length<2?"Awaiting Qualifiers":x.people.map(y=>y.hidden?L("Mystery Superstar"):y.name).join(" • "))+'</span></div><em>'+e(L(x.winner?"Complete":x.main?"Main Event":"Scheduled"))+'</em></div>').join("")+'</div>'+end;return start("Tonight’s Match Card")+logo+'<div class="tv-event-list count-'+Math.max(1,Math.min(8,list.length))+'">'+(list.slice(0,8).map((x,i)=>'<div class="tv-event-row"><b>'+String(i+1).padStart(2,"0")+'</b><div class="tv-mini">'+x.people.slice(0,8).map(y=>person(y)).join("")+'</div><div><strong>'+e(x.people.map(y=>y.hidden?L("Mystery Superstar"):y.name).join(" • "))+'</strong><span>'+e([x.title,x.format,x.type].filter(Boolean).join(" • "))+'</span></div><em>'+e(L(x.winner?"Complete":x.main?"Main Event":"Scheduled"))+'</em></div>').join("")||'<div class="tv-empty">'+e(L("No Matches Published"))+'</div>')+'</div>'+end}
+ if(mode==="match-result"||mode==="championship"||mode==="mystery-reveal"){let name=mode==="championship"?p.title?.holder||"Vacant":mode==="mystery-reveal"?p.reveal?.name||"Mystery Superstar":m.winner||"Result Pending";let subject=mode==="mystery-reveal"?p.reveal||{name,hidden:true}:mode==="match-result"?m.people?.find(x=>!x.hidden&&x.name===name)||{name}:{name,image:p.title?.image||""};let heading=mode==="championship"?(name==="Vacant"?"Vacant":"Champion"):mode==="mystery-reveal"?(subject.hidden?"Who Will It Be?":"Surprise Entrant"):"Winner";let strap=mode==="championship"?p.title?.name||s.championship:mode==="mystery-reveal"?"Mystery Superstar Reveal":m.title||m.type||"Match Result";return start(mode==="match-result"?"Official Result":mode==="championship"?"Championship Spotlight":"Mystery Superstar","tv-result"+(mode==="championship"&&name==="Vacant"?" tv-vacant":""))+ '<div class="tv-feature">'+(mode==="championship"&&name==="Vacant"?'<div class="tv-vacant-emblem"><img src="'+RINGSIDE_MARK+'" alt="RL"><b>VACANT</b><span>CHAMPIONSHIP</span></div>':person(subject))+'</div><div class="tv-feature-copy">'+logo+'<div class="tv-feature-tag">'+e(mode==="match-result"&&m.resultHeadline?m.resultHeadline:L(heading))+'</div><h1>'+e(L(name))+'</h1><div class="tv-feature-strap">'+e(mode==="match-result"&&m.resultStrap?m.resultStrap:L(strap))+'</div>'+(mode==="match-result"&&m.method?'<p>'+e(L("Victory By"))+' '+e(m.method)+'</p>':"")+'</div>'+end}
+
+ if(mode==="event-card"){
+  const list=rlRundownMatches(p);if(!list.length)return "";
+  const index=Number.isInteger(s.rundownIndex)?Math.max(-1,Math.min(list.length-1,s.rundownIndex)):0;
+  if(index<0)return start("Tonight’s Match Card","tv-rundown-opening"+(introConfig(c).motion==="Reduced"?" tv-motion-reduced":""))+'<div class="tv-rundown-open-copy">'+(rl?'<img src="'+RINGSIDE_LOGO+'" alt="Ringside Live">':"")+'<small>'+e(event)+'</small><h1>'+e(L("Tonight’s Match Card"))+'</h1><span>'+list.length+' MATCHES</span></div><div class="tv-card-wipe" aria-hidden="true"></div>'+end;
+  return matchCard(list[index],list[index].main?"Main Event":index===0?"Tonight":"Coming Up Next",{index,total:list.length});
+ }
  if(mode==="tournament"){
   const br=p.bracket||[],r=br.length,first=br[0]||[];
   if(!r)return start("Tournament Bracket")+logo+'<div class="tv-empty">'+e(L("Tournament To Be Announced"))+'</div>'+end;
@@ -45,22 +72,22 @@ function tvGraphic(mode,s,frame,e){
    '<div class="tv-bracket-label qf-left">QUARTER-FINALS</div><div class="tv-bracket-label sf-left">SEMI-FINALS</div><div class="tv-bracket-label final-label">FINAL</div><div class="tv-bracket-label sf-right">SEMI-FINALS</div><div class="tv-bracket-label qf-right">QUARTER-FINALS</div>':
    '<div class="tv-bracket-label sf-left">SEMI-FINALS</div><div class="tv-bracket-label final-label">FINAL</div><div class="tv-bracket-label sf-right">SEMI-FINALS</div>';
   const wires=eight?
-   '<path class="tv-bracket-wire" d="M180 100 H192.5 V200 H205 M180 300 H192.5 V200"/><path class="tv-bracket-wire" d="M385 200 H392.5 V400 H400"/><path class="tv-bracket-wire" d="M820 500 H807.5 V600 H795 M820 700 H807.5 V600"/><path class="tv-bracket-wire" d="M615 600 H607.5 V400 H600"/>':
-   '<path class="tv-bracket-wire" d="M385 200 H392.5 V400 H400"/><path class="tv-bracket-wire" d="M615 600 H607.5 V400 H600"/>';
+   '<path class="tv-bracket-wire" d="M180 200 H192.5 V400 H205 M180 600 H192.5 V400"/><path class="tv-bracket-wire" d="M385 400 H400"/><path class="tv-bracket-wire" d="M820 200 H807.5 V400 H795 M820 600 H807.5 V400"/><path class="tv-bracket-wire" d="M615 400 H600"/>':
+   '<path class="tv-bracket-wire" d="M385 400 H400"/><path class="tv-bracket-wire" d="M615 400 H600"/>';
   let matches="";
   if(eight){
-   matches+=node(br[0]?.[0],"qf-left",12.5,"MATCH 01")+node(br[0]?.[1],"qf-left",37.5,"MATCH 02");
-   matches+=node(br[1]?.[0],"sf-left",25,"SEMI 01");
+   matches+=node(br[0]?.[0],"qf-left",25,"MATCH 01")+node(br[0]?.[1],"qf-left",75,"MATCH 02");
+   matches+=node(br[1]?.[0],"sf-left",50,"SEMI 01");
    matches+=node(final,"final",50,"CHAMPIONSHIP FINAL");
-   matches+=node(br[1]?.[1],"sf-right",75,"SEMI 02");
-   matches+=node(br[0]?.[2],"qf-right",62.5,"MATCH 03")+node(br[0]?.[3],"qf-right",87.5,"MATCH 04");
+   matches+=node(br[1]?.[1],"sf-right",50,"SEMI 02");
+   matches+=node(br[0]?.[2],"qf-right",25,"MATCH 03")+node(br[0]?.[3],"qf-right",75,"MATCH 04");
   }else{
-   matches+=node(br[0]?.[0],"sf-left",25,"SEMI 01");
+   matches+=node(br[0]?.[0],"sf-left",50,"SEMI 01");
    matches+=node(final,"final",50,"CHAMPIONSHIP FINAL");
-   matches+=node(br[0]?.[1],"sf-right",75,"SEMI 02");
+   matches+=node(br[0]?.[1],"sf-right",50,"SEMI 02");
   }
-  const champion=final.winner?'<div class="tv-bracket-champion"><small>KING OF THE RING</small><strong>'+e(final.winner.name)+'</strong></div>':"";
-  return start("Tournament Bracket")+'<div class="tv-bracket-logo">'+logo+'<h2>'+e(p.tournamentName||"Championship Tournament")+'</h2></div><div class="tv-bracket-board '+(eight?"eight":"four")+'"><svg class="tv-bracket-wires" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+labels+matches+champion+'</div>'+end;
+  const champion=final.winner?'<div class="tv-bracket-champion"><small>'+e(/king of the ring/i.test(p.tournamentName||"")?"KING OF THE RING":"TOURNAMENT WINNER")+'<strong>'+e(final.winner.name)+'</strong></div>':"";
+  return start("Tournament Bracket","tv-bracket-show")+'<div class="tv-bracket-logo">'+compactBrand+'<small>'+e(event)+'</small><h2>'+e(p.tournamentName||"Championship Tournament")+'</h2></div><div class="tv-bracket-board '+(eight?"eight":"four")+'"><svg class="tv-bracket-wires" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+labels+matches+champion+'</div>'+end;
  }
  if(mode==="royal-rumble"){
  const {active,out,entered,total,best,leaders,winner}=rumbleBroadcastStats(p),n=p.rumbleNotice;const leaderText=leaders.length>2?leaders.length+" "+L("Tied"):leaders.map(x=>x.name).join(" / ");
