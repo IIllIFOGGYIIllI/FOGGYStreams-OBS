@@ -59,3 +59,5 @@
 
 /* Live Rumble statistics: wider leader panel for names and ties */
 .tv-rumble-bar>div.tv-rumble-leader{flex:2.35;gap:3px;text-align:center}.tv-rumble-bar .tv-rumble-leader-name{font:800 25px/1.08 "Segoe UI",Arial,sans-serif;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-transform:uppercase}.tv-rumble-leader-count{font-size:15px;font-weight:800;color:#dce8ff;text-transform:uppercase;letter-spacing:1px}
+
+.tv-event-list.tv-event-extended{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:10px;top:280px;bottom:90px;align-content:center}.tv-event-extended .tv-event-row{min-height:0;padding:10px 13px;gap:12px}.tv-event-extended .tv-event-row strong{font-size:23px;line-height:1.15}.tv-event-extended .tv-event-row span{font-size:18px;line-height:1.22}.tv-event-extended .tv-event-row em{font-size:15px}.tv-event-extended .tv-event-row>b{font-size:30px}
