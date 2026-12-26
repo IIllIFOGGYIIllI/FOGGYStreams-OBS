@@ -86,3 +86,7 @@ All five modern background presets have been rebuilt as original, detailed 1920 
 ## Ringside Live 4.15.1 — Championship belt artwork
 
 The eleven standard championships use their corresponding WWE 2K26 belt renders, sourced from [The SmackDown Hotel championship guide](https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-championship-titles-full-list-of-all-championships). Deployment caches the artwork locally with original URL fallback. Match cards, animated rundowns, Up Next, vacant and held title spotlights, results and named championship tournaments share the mapping. Unknown custom or historical titles are not assigned incorrect modern belts. Show data is unchanged. Artwork belongs to its respective rights holders.
+
+## Ringside Live 4.15.2 — Vacant championship previews
+
+All eleven standard belt images were successfully cached in the previous deployment. The championship register now shows belt thumbnails, and blank, missing or lower-case vacant holders render as Vacant without suppressing artwork. Editing a championship cues its spotlight; previewing a blank holder retains the selected title. No match or title history is reset.

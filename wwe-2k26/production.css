@@ -79,3 +79,6 @@
 @media(max-width:1000px){#producer #pr-credit-desk{scroll-margin-top:80px}#producer #pr-credit-queue{max-height:unset}}
 
 .rl-champ-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.rl-champ-heading small{color:#ff8998;letter-spacing:1.5px;font-weight:700}.rl-champ-count{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.rl-champ-count span{background:#151c29;border:1px solid #424e61;padding:10px 14px;border-radius:8px}.rl-champ-count strong{font-size:21px;color:#fff;margin-right:4px}.rl-champ-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:16px}.rl-champ-list article{margin:0;min-width:0}.rl-champ-list article p{overflow-wrap:anywhere;margin:4px 0}.rl-champ-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.rl-champ-list details{margin-top:10px}
+
+/* Championship register previews retain belt artwork regardless of holder. */
+.rl-champ-identity{display:flex;align-items:center;gap:14px;min-width:0}.rl-champ-identity>div{min-width:0}.rl-register-belt{width:132px;height:76px;flex:0 0 132px;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}.rl-register-belt[hidden]{display:none!important}@media(max-width:650px){.rl-register-belt{width:92px;height:58px;flex-basis:92px}.rl-champ-identity{gap:8px}}
