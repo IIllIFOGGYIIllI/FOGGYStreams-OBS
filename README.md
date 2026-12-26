@@ -78,3 +78,7 @@ The on-air bracket now uses a conventional mirrored tournament layout. Eight-ent
 ## GTA VI 3.1.2 — Standard Vice City
 
 The standard animated Vice City presentation is restored across all sources. Existing scene settings, custom text, overlays and Twitch, YouTube and Kick branding remain compatible. Apply off-air or use Force Update Existing OBS Sources to refresh to v3.1.2. Platform branding does not configure automatic alerts or streaming destinations.
+
+## GTA VI 3.2.0 — Cinematic Vice City environments
+
+All five modern background presets have been rebuilt as original, detailed 1920 × 1080 vector illustrations: Art Deco Ocean Drive, sunset boulevard, downtown bay skyline, rain-soaked neon district and luxury marina. Each has distinct architectural silhouettes, foreground composition, lighting and atmospheric perspective. Existing preset IDs, scene overrides, custom artwork, reduced-motion settings and transparent gameplay layouts remain compatible. Classic Synthwave remains available as the original retro option. The WWE package is unchanged.
