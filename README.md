@@ -75,5 +75,6 @@ Built-in Superstar portraits are now downloaded during deployment and stored in 
 
 The on-air bracket now uses a conventional mirrored tournament layout. Eight-entrant brackets place quarter-finals at the outer edges, semi-finals in the inner columns and the championship final in the centre. Four-entrant brackets show the two semi-finals feeding into the centre final. SVG advancement paths connect each round, winners are highlighted, and the completed final adds a King of the Ring champion panel. Both the control-room preview and Program output use the same broadcast renderer.
 
-## GTA VI 3.1.0 — Vice City Christmas
-Seasonal theme defaults to Christmas for existing settings without a season preference. Visual Design → Seasonal Theme switches to Standard Vice City without clearing custom text or layouts. Animated tile-period snowfall, soft lighting, festive vector decorations and trim are rendered in the actual browser sources. Clean gameplay stays transparent; gameplay chat retains the capture cutout. Existing collection remains compatible. Apply off-air or use Force Update Existing OBS Sources to refresh to v3.1.0. Platform branding includes Kick; this does not configure automatic Kick alerts or streaming destinations.
+## GTA VI 3.1.2 — Standard Vice City
+
+The standard animated Vice City presentation is restored across all sources. Existing scene settings, custom text, overlays and Twitch, YouTube and Kick branding remain compatible. Apply off-air or use Force Update Existing OBS Sources to refresh to v3.1.2. Platform branding does not configure automatic alerts or streaming destinations.
