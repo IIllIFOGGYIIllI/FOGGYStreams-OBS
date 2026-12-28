@@ -82,3 +82,14 @@
 
 /* Championship register previews retain belt artwork regardless of holder. */
 .rl-champ-identity{display:flex;align-items:center;gap:14px;min-width:0}.rl-champ-identity>div{min-width:0}.rl-register-belt{width:132px;height:76px;flex:0 0 132px;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}.rl-register-belt[hidden]{display:none!important}@media(max-width:650px){.rl-register-belt{width:92px;height:58px;flex-basis:92px}.rl-champ-identity{gap:8px}}
+
+/* 4.16.2 — compact, backstage-only show readiness and result status. */
+#producer .rl-preflight{border:1px solid #394452;border-left:3px solid #8e99a8;background:#141a23;padding:14px 16px}
+#producer .rl-preflight-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#producer .rl-preflight-heading h2{margin:0 0 4px;font-size:18px}
+#producer .rl-preflight-heading small,#producer .rl-preflight p,#producer .rl-preflight-grid span{color:#aebccd;font-size:12px}
+#producer .rl-preflight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+#producer .rl-preflight-grid>div{border:1px solid #35414e;background:#10151d;padding:9px;display:flex;flex-direction:column;gap:4px}
+#producer .rl-preflight-grid b{font-size:23px;color:#f0f3fa;font-variant-numeric:tabular-nums}
+#producer .rl-preflight ul{font-size:13px;color:#f2d6aa;margin:6px 0;padding-left:20px;max-height:180px;overflow:auto}
+#producer .rl-result-lock{border-left:3px solid #c5a46b;background:#28251e;padding:10px;color:#f0deba;font-size:14px}

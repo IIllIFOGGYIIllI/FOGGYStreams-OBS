@@ -98,3 +98,7 @@ Use **Live Director → Prepare A New Era — Part II** off-air. The one-time pr
 
 ## Ringside Live 4.16.1 — Tag team portrait correction
 Explicitly positioned, individually resolved member portraits for all team graphics, with independent silhouette fallbacks. Previously saved Part II cards can recover missing member metadata by championship and team name; no event reset required.
+
+
+## Ringside Live 4.16.2 — Pre-show readiness and live safeguards
+Live Director shows saved-card readiness, expected tournament qualifiers, configured portrait candidates, title confirmation reminders and a local show backup shortcut. Completed results are protected against repeat live winner/elimination actions; deliberate corrections remain available through existing Event Setup. Championship confirmation may select the next ready match without publishing another graphic. Branding retains the event name. Team elimination trackers explicitly identify teams. Existing show data is not reset.
