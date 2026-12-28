@@ -102,3 +102,7 @@ Explicitly positioned, individually resolved member portraits for all team graph
 
 ## Ringside Live 4.16.2 — Pre-show readiness and live safeguards
 Live Director shows saved-card readiness, expected tournament qualifiers, configured portrait candidates, title confirmation reminders and a local show backup shortcut. Completed results are protected against repeat live winner/elimination actions; deliberate corrections remain available through existing Event Setup. Championship confirmation may select the next ready match without publishing another graphic. Branding retains the event name. Team elimination trackers explicitly identify teams. Existing show data is not reset.
+
+
+## Ringside Live 4.16.3 — Live remaining rundown
+The existing Event Rundown cue now derives its remaining matches from the latest saved results, preserving original running-order numbers and linked qualifier placeholders. Full Event Card is a separate cue for recaps. Only the first outstanding match is labelled Coming Up Next; later matches say Still To Come or Main Event. Completed cards in the full recap say Match Complete. No automatic interruption of gameplay; take the rundown to air when desired. Recalling a rundown rebuilds it from current results.
