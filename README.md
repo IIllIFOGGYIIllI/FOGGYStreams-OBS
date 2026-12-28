@@ -106,3 +106,7 @@ Live Director shows saved-card readiness, expected tournament qualifiers, config
 
 ## Ringside Live 4.16.3 — Live remaining rundown
 The existing Event Rundown cue now derives its remaining matches from the latest saved results, preserving original running-order numbers and linked qualifier placeholders. Full Event Card is a separate cue for recaps. Only the first outstanding match is labelled Coming Up Next; later matches say Still To Come or Main Event. Completed cards in the full recap say Match Complete. No automatic interruption of gameplay; take the rundown to air when desired. Recalling a rundown rebuilds it from current results.
+
+
+## Ringside Live 4.16.4 — Upcoming matches only
+All on-air event rundowns exclude completed matches, even legacy full-event cues. Removed the full recap option. Before the first result, the remaining rundown naturally contains the whole card. Completed matches remain in the backstage queue and records. If all matches are complete the rundown cannot be taken to air.
