@@ -107,3 +107,8 @@
 #producer .rl-promo-transport{margin-top:15px;border:1px solid #46505f;border-left:3px solid #d90b23;padding:12px;background:#10151e}
 #producer .rl-promo-transport>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 #producer .rl-promo-transport p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#dce3ec}
+
+/* 4.17.1 — creative automation queue */
+#producer .rl-auto-creative{border:1px solid #47515f;border-left:3px solid #d90b23;background:#111720;padding:12px 14px;margin:12px 0}
+#producer .rl-auto-creative>strong{font-size:17px;color:#f4f5f8}
+#producer .rl-auto-creative p{font-size:13px;margin:6px 0}
