@@ -90,3 +90,7 @@ The eleven standard championships use their corresponding WWE 2K26 belt renders,
 ## Ringside Live 4.15.2 — Vacant championship previews
 
 All eleven standard belt images were successfully cached in the previous deployment. The championship register now shows belt thumbnails, and blank, missing or lower-case vacant holders render as Vacant without suppressing artwork. Editing a championship cues its spotlight; previewing a blank holder retains the selected title. No match or title history is reset.
+
+
+## Ringside Live 4.16.0 — A New Era: Part II
+Use **Live Director → Prepare A New Era — Part II** off-air. The one-time preset archives the previous show and tournament without resetting championship history, restores only vacant reported Part I champion records, and rejects conflicting holders. It loads the agreed 13-match card, 50 distinct wrestlers and the linked eight-person Undisputed WWE Championship tournament. Three four-team elimination matches treat each team as one entrant, retaining both members for cards and champion results. Configure matches separately in WWE 2K26; the preset does not publish graphics automatically.
