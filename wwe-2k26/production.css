@@ -93,3 +93,17 @@
 #producer .rl-preflight-grid b{font-size:23px;color:#f0f3fa;font-variant-numeric:tabular-nums}
 #producer .rl-preflight ul{font-size:13px;color:#f2d6aa;margin:6px 0;padding-left:20px;max-height:180px;overflow:auto}
 #producer .rl-result-lock{border-left:3px solid #c5a46b;background:#28251e;padding:10px;color:#f0deba;font-size:14px}
+
+/* 4.17.0 creative workspace */
+#producer .rl-story-header{border-left:4px solid #d90b23;background:linear-gradient(115deg,#151a22,#21131a)}
+#producer .rl-story-header>small{color:#ec8996;font-size:12px;font-weight:800;letter-spacing:2px}
+#producer .rl-story-header h2{margin:5px 0;font-size:26px}
+#producer .rl-story-header p{color:#b7c1ce}
+#producer .rl-story-count{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#producer .rl-story-count span{background:#10151d;border:1px solid #3b4451;padding:8px 14px;color:#aebccd}
+#producer .rl-story-count b{color:#fff;font-size:19px;margin-right:5px}
+#producer .rl-story-desk{align-items:start}
+#producer .rl-story-desk textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:90px}
+#producer .rl-promo-transport{margin-top:15px;border:1px solid #46505f;border-left:3px solid #d90b23;padding:12px;background:#10151e}
+#producer .rl-promo-transport>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#producer .rl-promo-transport p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#dce3ec}

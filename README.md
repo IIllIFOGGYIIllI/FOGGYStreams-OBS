@@ -110,3 +110,7 @@ The existing Event Rundown cue now derives its remaining matches from the latest
 
 ## Ringside Live 4.16.4 — Upcoming matches only
 All on-air event rundowns exclude completed matches, even legacy full-event cues. Removed the full recap option. Before the first result, the remaining rundown naturally contains the whole card. Completed matches remain in the backstage queue and records. If all matches are complete the rundown cannot be taken to air.
+
+
+## Ringside Live 4.17.0 — Promos & Storylines (foundation)
+Open Promos & Storylines in Live Director. Suggest Rivalries From Results derives proposed storylines from saved championship-deciding matches and last recorded eliminations, including completed archived events. Edit or create storylines; status is producer-controlled. Draft Challenge Promo creates editable fictional dialogue. Save & Cue Promo, use Previous/Next Page to preview, then Take Page To Air explicitly. A blank line separates pages (up to 8 pages, 320 characters each). Only the selected page is published; later scripts and backstage story notes remain private. Promo history is included in local show backups. No external AI service, automatic booking, voice generation or match-result changes. Existing OBS Program source handles the new graphic after refresh.

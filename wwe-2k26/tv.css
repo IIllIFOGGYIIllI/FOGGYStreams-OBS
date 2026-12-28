@@ -130,3 +130,22 @@
 .tv-feature .tv-team-member>.tv-team-member-name{font-size:25px;min-height:48px;bottom:4px}
 .tv-elim-chip .tv-team .tv-team-portrait{bottom:0}
 .tv-elim-chip .tv-team-member>.tv-team-member-name{display:none}
+
+/* 4.17.0 — Ringside Live fictional promo cards, 1920 × 1080 */
+.tv-promo-art{position:absolute;left:60px;top:155px;bottom:120px;width:665px;background:radial-gradient(ellipse at 50% 70%,#ffffff0b,transparent 70%);border-bottom:4px solid var(--tv-a);overflow:hidden}
+.tv-promo-art .tv-person{height:100%;animation:tv-in .5s both}
+.tv-promo-art .tv-figure{inset:0 0 75px}
+.tv-promo-art .tv-name{font-size:35px;line-height:1.1;padding:14px 8px}
+.tv-promo-gm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px}
+.tv-promo-gm img{width:85%;height:auto;object-fit:contain}
+.tv-promo-gm span{font:800 27px Arial,sans-serif;letter-spacing:4px;color:var(--tv-hi)}
+.tv-promo-copy{position:absolute;left:770px;right:80px;top:150px;bottom:120px;display:flex;flex-direction:column;justify-content:center;gap:13px;min-width:0}
+.tv-promo-brand{display:flex;align-items:center;gap:20px}
+.tv-promo-brand img{width:220px;height:85px;object-fit:contain}
+.tv-promo-brand small{font:800 20px/1.2 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#ccd0d9;overflow-wrap:anywhere}
+.tv-promo-speaker{font:900 31px/1.15 "Arial Narrow",Arial,sans-serif;letter-spacing:2px;color:var(--tv-hi);text-transform:uppercase;overflow-wrap:anywhere}
+.tv-promo-copy h1{font:900 italic 60px/1.02 Impact,"Arial Black",sans-serif;margin:0;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 3px 12px #000}
+.tv-promo-subtitle,.tv-promo-champion{font:700 24px/1.15 Arial,sans-serif;color:var(--tv-hi);overflow-wrap:anywhere}
+.tv-promo-dialogue{font:700 43px/1.24 "Segoe UI",Arial,sans-serif;border-left:6px solid var(--tv-a);background:#090b10d9;padding:22px 25px;white-space:pre-wrap;overflow-wrap:anywhere;color:#fff}
+.tv-promo-medium .tv-promo-dialogue{font-size:37px}.tv-promo-long .tv-promo-dialogue{font-size:31px}
+.tv-promo-page{display:flex;justify-content:space-between;gap:15px;color:#b8bdc8;letter-spacing:2px;font:700 18px/1.2 Arial,sans-serif}
