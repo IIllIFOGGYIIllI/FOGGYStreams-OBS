@@ -36,7 +36,19 @@ for s in refs.values():
         assert s['settings']['url'].split('scene=')[1] in w
     elif s['id']=='scene':
         assert all(i['source_uuid'] in refs and refs[i['source_uuid']]['name']==i['name'] for i in s['settings']['items'])
-assert '02 Available / 04 Planned' in (root/'index.html').read_text()
+hub = (root/'index.html').read_text()
+packs = re.findall(r'<article class="pack ([^"]+)">', hub)
+planned = sum('planned' in c.split() for c in packs)
+assert f'{len(packs)-planned:02d} Available / {planned:02d} Planned' in hub
+assert 'href="variety/"' in hub
+variety = (root/'variety/index.html').read_text()
+assert 'foggystreamsVarietyStateV1' in variety
+assert 'foggystreamsGtaStateV1' not in variety
+assert all(f'{scene}:' in variety for scene in ('starting','gameplay','brb','intermission','switching','chatting','ending','technical'))
+variety_js = re.search(r'<script>([\s\S]*?)</script>', variety).group(1)
+import subprocess
+subprocess.run(['node', '--check'], input=variety_js, text=True, check=True)
+print('Variety pack validation passed')
 print('WWE 2K26 pack validation passed')
 
 q = json.loads((root/"downloads/FOGGYStreams_WWE_2K26_OBS_v2.0.json").read_text())
