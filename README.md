@@ -12,7 +12,7 @@ https://iillifoggyiilli.github.io/FOGGYStreams-OBS/
 
 - WWE 2K26 / Ringside Broadcast v1.0: 15 scenes, 20 hosted sources, editable match cards, results and championship spotlight. Includes 10-minute start, timer-free BRB and no webcam.
 
-DayZ, FiveM, BeamNG.drive and Universal packs are planned.
+DayZ, FiveM and BeamNG.drive dedicated packs are planned. FOGGYStreams Variety v0.1.0 is available as an independent foundation with manual browser-source setup.
 
 ## Setup
 
@@ -118,3 +118,8 @@ Open Promos & Storylines in Live Director. Suggest Rivalries From Results derive
 
 ## Ringside Live 4.17.1 — Automatic creative preparation
 Creative automation is enabled by default and runs on loading the director, saving results and confirming champions. Evidence-linked rivalries and editable fictional promos are prepared locally, without modifying match outcomes. New head-to-head results produce new rivalry-update promos; reloading does not duplicate them. Paused/resolved rivalries are excluded. Play Next Promo in Live Director or Play Entire Promo in the creative workspace starts manual-authorized, reading-time-based playback; subsequent pages advance automatically and the graphic clears after the last page. Taking a different graphic to air cancels playback. No unattended broadcast start, voice generation, or autonomous booking. Automatic playback requires the PC Live Director to stay running; reloading interrupts its playback controller. Existing manual opening promos and completed match records remain intact.
+
+
+## FOGGYStreams Variety v0.1.0 — Foundation
+
+Open `variety/` from the Overlay Hub. The independent package includes eight 1920 × 1080 browser scenes (Starting Soon, Gameplay, Be Right Back, Intermission, Game Switching, Just Chatting, Stream Ending and Technical Difficulties), seven theme palettes, an optional locally selected profile picture, a ten-minute default countdown, a transparent gameplay overlay, optional objective/progress display, and a published scene preview. Apply Settings publishes values; Start Countdown resets the timer explicitly. Add browser sources manually using the copied URLs. Existing chat and alert sources are separate. The dedicated `foggystreamsVarietyStateV1` OBS WebSocket event and local storage key are independent of GTA VI and Ringside Live. OBS connection requires a real source test; acknowledgement alone does not establish visual output. No new OBS scene collection, automated scene switching, remote phone control, game API integration or automatic clip export is included in this foundation. Highlight markers store manually marked elapsed timestamps in one local session; start the session at actual stream start and export CSV before resetting. The profile picture is chosen locally by the user and is not committed to GitHub. GTA VI and WWE files are unchanged.
