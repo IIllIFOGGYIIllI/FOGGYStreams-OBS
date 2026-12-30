@@ -67,13 +67,13 @@ jobs:
           cmp new-year/index.html dist/new-year/index.html
           test -s dist/new-year/foggy-profile.svg
           cmp new-year/foggy-profile.svg dist/new-year/foggy-profile.svg
-          test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.2.0.json
-          # Optional public-domain recording; the original synthesized track works offline.
-          if curl -fLsS --connect-timeout 5 --max-time 15 -A 'FOGGYStreams-OBS/1.2 (public-domain audio)' 'https://upload.wikimedia.org/wikipedia/commons/3/39/Fireworks_in_distance_5.ogg' -o /tmp/new-year-ambience.ogg && echo '84b492ad4b50f05d8350b40abffa6fd1f1f75ec0  /tmp/new-year-ambience.ogg' | sha1sum -c -; then
-            cp /tmp/new-year-ambience.ogg dist/new-year/fireworks-ambience.ogg
-          else
-            echo '::warning::Recorded ambience unavailable; synthesized fireworks audio remains enabled.'
-          fi
+          test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.2.1.json
+          # Real recording only: Work With Sounds / Torsten Nilsson, CC BY 4.0.
+          curl -fLsS --retry 2 --connect-timeout 10 --max-time 45 -A 'FOGGYStreams-OBS/1.2.1 (CC BY audio)' 'https://upload.wikimedia.org/wikipedia/commons/8/86/WWS_Fireworks.ogg' -o /tmp/wws-fireworks.ogg
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/wws-fireworks.ogg
+          ffmpeg -nostdin -v error -y -sseof -244 -i /tmp/wws-fireworks.ogg -vn -t 240 -af 'loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:st=0:d=0.08,afade=t=out:st=237:d=3' -ar 44100 -ac 2 -c:a libvorbis -q:a 5 dist/new-year/fireworks-display-v1.2.1.ogg
+          python3 -c 'import subprocess; p="dist/new-year/fireworks-display-v1.2.1.ogg"; d=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p])); assert 239 <= d <= 241,d; print("Verified real fireworks recording: %.2f seconds"%d)'
+          test -s dist/new-year/fireworks-display-v1.2.1.ogg
           test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.0.0.json
           test -s dist/downloads/FOGGYStreams_Variety_OBS_v0.5.2.json
           test -s dist/gta-vi/index.html
