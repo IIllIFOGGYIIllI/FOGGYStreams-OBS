@@ -55,3 +55,7 @@ q = json.loads((root/"downloads/FOGGYStreams_WWE_2K26_OBS_v2.0.json").read_text(
 assert len(q["scene_order"])==21 and len(q["sources"])==47
 ids={s["uuid"]:s for s in q["sources"]}
 assert all(ids[i["source_uuid"]]["name"]==i["name"] for s in q["sources"] if s["id"]=="scene" for i in s["settings"]["items"])
+
+# Variety scene collection and simulated OBS v5 operations
+assert 'downloads/FOGGYStreams_Variety_OBS_v0.4.0.json' in hub
+subprocess.run(['node', str(root/'tests/variety-obs-check.cjs')], check=True)
