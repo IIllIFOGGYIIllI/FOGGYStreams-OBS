@@ -68,6 +68,10 @@ jobs:
           test -s dist/new-year/foggy-profile.svg
           cmp new-year/foggy-profile.svg dist/new-year/foggy-profile.svg
           test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.2.1.json
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           # Real recording only: Work With Sounds / Torsten Nilsson, CC BY 4.0.
           curl -fLsS --retry 2 --connect-timeout 10 --max-time 45 -A 'FOGGYStreams-OBS/1.2.1 (CC BY audio)' 'https://upload.wikimedia.org/wikipedia/commons/8/86/WWS_Fireworks.ogg' -o /tmp/wws-fireworks.ogg
           ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/wws-fireworks.ogg
