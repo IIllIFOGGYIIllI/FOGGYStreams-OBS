@@ -52,7 +52,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html manifest.webmanifest sw.js dist/
-          cp -R assets gta-vi wwe-2k26 downloads alerts variety dist/
+          cp -R assets gta-vi wwe-2k26 downloads alerts variety new-year dist/
           mkdir -p dist/wwe-2k26/remote/vendor
           npm pack peerjs@1.5.5 --pack-destination /tmp --silent
           npm pack qrcode-generator@1.4.4 --pack-destination /tmp --silent
@@ -63,6 +63,10 @@ jobs:
           touch dist/.nojekyll
           test -s dist/variety/index.html
           cmp variety/index.html dist/variety/index.html
+          test -s dist/new-year/index.html
+          cmp new-year/index.html dist/new-year/index.html
+          test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.0.0.json
+          test -s dist/downloads/FOGGYStreams_Variety_OBS_v0.5.2.json
           test -s dist/gta-vi/index.html
           test -s dist/wwe-2k26/index.html
           test -s dist/wwe-2k26/arena.js
