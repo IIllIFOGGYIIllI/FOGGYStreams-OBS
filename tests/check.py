@@ -44,7 +44,7 @@ assert 'href="variety/"' in hub
 variety = (root/'variety/index.html').read_text()
 assert 'foggystreamsVarietyStateV1' in variety
 assert 'foggystreamsGtaStateV1' not in variety
-assert all(f'{scene}:' in variety for scene in ('starting','gameplay','brb','intermission','switching','chatting','ending','technical'))
+assert all(f'{scene}:' in variety for scene in ('starting','gameplay','brb','intermission','switching','chatting','ending','technical','newyear'))
 variety_js = re.search(r'<script>([\s\S]*?)</script>', variety).group(1)
 import subprocess
 subprocess.run(['node', '--check'], input=variety_js, text=True, check=True)
@@ -57,5 +57,5 @@ ids={s["uuid"]:s for s in q["sources"]}
 assert all(ids[i["source_uuid"]]["name"]==i["name"] for s in q["sources"] if s["id"]=="scene" for i in s["settings"]["items"])
 
 # Variety scene collection and simulated OBS v5 operations
-assert 'downloads/FOGGYStreams_Variety_OBS_v0.4.0.json' in hub
+assert 'downloads/FOGGYStreams_Variety_OBS_v0.5.1.json' in hub
 subprocess.run(['node', str(root/'tests/variety-obs-check.cjs')], check=True)
