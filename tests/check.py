@@ -59,5 +59,5 @@ assert all(ids[i["source_uuid"]]["name"]==i["name"] for s in q["sources"] if s["
 # Variety scene collection and simulated OBS v5 operations
 assert 'downloads/FOGGYStreams_Variety_OBS_v0.5.2.json' in hub
 assert 'href="new-year/"' in hub
-assert 'downloads/FOGGYStreams_New_Year_2027_OBS_v1.1.0.json' in hub
+assert 'downloads/FOGGYStreams_New_Year_2027_OBS_v1.2.0.json' in hub
 subprocess.run(['node', str(root/'tests/variety-obs-check.cjs')], check=True)
