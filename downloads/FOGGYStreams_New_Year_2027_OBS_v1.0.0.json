@@ -1,0 +1,226 @@
+{
+  "name": "FOGGYStreams New Year 2027 v1.0.0",
+  "current_scene": "New Year | Midnight Countdown",
+  "current_program_scene": "New Year | Midnight Countdown",
+  "current_transition": "Fade",
+  "transition_duration": 450,
+  "scene_order": [
+    {
+      "name": "New Year | Midnight Countdown"
+    },
+    {
+      "name": "New Year | Compact Timer"
+    }
+  ],
+  "sources": [
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "New Year | Midnight Countdown Overlay",
+      "uuid": "f0992027-0000-4000-8000-000000000001",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/new-year/index.html?scene=countdown&v=1.0.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "New Year | Midnight Countdown",
+      "uuid": "f0992027-0000-4000-8000-000000000101",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "New Year | Midnight Countdown Overlay",
+            "source_uuid": "f0992027-0000-4000-8000-000000000001",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "New Year | Compact Timer Overlay",
+      "uuid": "f0992027-0000-4000-8000-000000000002",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/new-year/index.html?scene=compact&v=1.0.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "New Year | Compact Timer",
+      "uuid": "f0992027-0000-4000-8000-000000000102",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "New Year | Compact Timer Overlay",
+            "source_uuid": "f0992027-0000-4000-8000-000000000002",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [],
+  "transitions": [
+    {
+      "id": "fade_transition",
+      "name": "Fade"
+    }
+  ],
+  "quick_transitions": [],
+  "saved_projectors": [],
+  "modules": {},
+  "preview_locked": false,
+  "scaling_enabled": false,
+  "scaling_level": 0,
+  "scaling_off_x": 0,
+  "scaling_off_y": 0
+}
