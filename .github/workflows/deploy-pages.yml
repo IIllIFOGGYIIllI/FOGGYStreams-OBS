@@ -65,6 +65,9 @@ jobs:
           cmp variety/index.html dist/variety/index.html
           test -s dist/new-year/index.html
           cmp new-year/index.html dist/new-year/index.html
+          test -s dist/new-year/foggy-profile.svg
+          cmp new-year/foggy-profile.svg dist/new-year/foggy-profile.svg
+          test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.1.0.json
           test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.0.0.json
           test -s dist/downloads/FOGGYStreams_Variety_OBS_v0.5.2.json
           test -s dist/gta-vi/index.html
