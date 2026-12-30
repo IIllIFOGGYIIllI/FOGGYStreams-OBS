@@ -1,0 +1,926 @@
+{
+  "name": "FOGGYStreams Variety v0.4.0",
+  "current_scene": "Variety | Starting Soon",
+  "current_program_scene": "Variety | Starting Soon",
+  "current_transition": "Fade",
+  "transition_duration": 450,
+  "scene_order": [
+    {
+      "name": "Variety | Starting Soon"
+    },
+    {
+      "name": "Variety | Gameplay"
+    },
+    {
+      "name": "Variety | Be Right Back"
+    },
+    {
+      "name": "Variety | Intermission"
+    },
+    {
+      "name": "Variety | Game Switching"
+    },
+    {
+      "name": "Variety | Just Chatting"
+    },
+    {
+      "name": "Variety | Stream Ending"
+    },
+    {
+      "name": "Variety | Technical Difficulties"
+    },
+    {
+      "name": "Variety | Transition"
+    }
+  ],
+  "sources": [
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Starting Soon",
+      "uuid": "f0994000-0000-4000-8000-000000000001",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=starting&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Starting Soon",
+      "uuid": "f0994000-0000-4000-8000-000000000101",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Starting Soon",
+            "source_uuid": "f0994000-0000-4000-8000-000000000001",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Gameplay",
+      "uuid": "f0994000-0000-4000-8000-000000000002",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=gameplay&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Gameplay",
+      "uuid": "f0994000-0000-4000-8000-000000000102",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Gameplay",
+            "source_uuid": "f0994000-0000-4000-8000-000000000002",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Be Right Back",
+      "uuid": "f0994000-0000-4000-8000-000000000003",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=brb&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Be Right Back",
+      "uuid": "f0994000-0000-4000-8000-000000000103",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Be Right Back",
+            "source_uuid": "f0994000-0000-4000-8000-000000000003",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Intermission",
+      "uuid": "f0994000-0000-4000-8000-000000000004",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=intermission&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Intermission",
+      "uuid": "f0994000-0000-4000-8000-000000000104",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Intermission",
+            "source_uuid": "f0994000-0000-4000-8000-000000000004",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Game Switching",
+      "uuid": "f0994000-0000-4000-8000-000000000005",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=switching&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Game Switching",
+      "uuid": "f0994000-0000-4000-8000-000000000105",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Game Switching",
+            "source_uuid": "f0994000-0000-4000-8000-000000000005",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Just Chatting",
+      "uuid": "f0994000-0000-4000-8000-000000000006",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=chatting&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Just Chatting",
+      "uuid": "f0994000-0000-4000-8000-000000000106",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Just Chatting",
+            "source_uuid": "f0994000-0000-4000-8000-000000000006",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Stream Ending",
+      "uuid": "f0994000-0000-4000-8000-000000000007",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=ending&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Stream Ending",
+      "uuid": "f0994000-0000-4000-8000-000000000107",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Stream Ending",
+            "source_uuid": "f0994000-0000-4000-8000-000000000007",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Technical Difficulties",
+      "uuid": "f0994000-0000-4000-8000-000000000008",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=technical&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": false
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Technical Difficulties",
+      "uuid": "f0994000-0000-4000-8000-000000000108",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Technical Difficulties",
+            "source_uuid": "f0994000-0000-4000-8000-000000000008",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {},
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety Overlay | Transition",
+      "uuid": "f0994000-0000-4000-8000-000000000009",
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "settings": {
+        "url": "https://iillifoggyiilli.github.io/FOGGYStreams-OBS/variety/index.html?scene=transition&v=0.4.0",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": true,
+        "fps": 30,
+        "reroute_audio": false,
+        "css": "body { margin: 0; overflow: hidden; }",
+        "shutdown": true,
+        "restart_when_active": true
+      }
+    },
+    {
+      "prev_ver": 0,
+      "mixers": 0,
+      "sync": 0,
+      "flags": 0,
+      "volume": 1,
+      "balance": 0.5,
+      "enabled": true,
+      "muted": false,
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": []
+      },
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "monitoring_type": 0,
+      "private_settings": {},
+      "filters": [],
+      "name": "Variety | Transition",
+      "uuid": "f0994000-0000-4000-8000-000000000109",
+      "id": "scene",
+      "versioned_id": "scene",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Variety Overlay | Transition",
+            "source_uuid": "f0994000-0000-4000-8000-000000000009",
+            "id": 1,
+            "visible": true,
+            "locked": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "rot": 0,
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "crop_bottom": 0,
+            "scale_filter": 0,
+            "blend_method": 0,
+            "blend_type": 0
+          }
+        ]
+      }
+    }
+  ],
+  "groups": [],
+  "transitions": [
+    {
+      "id": "fade_transition",
+      "name": "Fade"
+    }
+  ],
+  "quick_transitions": [],
+  "saved_projectors": [],
+  "modules": {},
+  "preview_locked": false,
+  "scaling_enabled": false,
+  "scaling_level": 0,
+  "scaling_off_x": 0,
+  "scaling_off_y": 0
+}
