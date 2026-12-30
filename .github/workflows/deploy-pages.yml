@@ -72,6 +72,8 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
+          python3 scripts/build-firework-samples.py dist/new-year/firework-samples
+          test -s dist/new-year/firework-samples/manifest.json
           # Real recording only: Work With Sounds / Torsten Nilsson, CC BY 4.0.
           curl -fLsS --retry 2 --connect-timeout 10 --max-time 45 -A 'FOGGYStreams-OBS/1.2.1 (CC BY audio)' 'https://upload.wikimedia.org/wikipedia/commons/8/86/WWS_Fireworks.ogg' -o /tmp/wws-fireworks.ogg
           ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/wws-fireworks.ogg
