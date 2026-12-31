@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate Overlay Pack
         run: |
-          python3 -m py_compile scripts/build-roster.py
+          python3 -m py_compile scripts/build-roster.py scripts/build-firework-samples.py
           python3 tests/check.py
           node --check /tmp/gta-vi-overlay.js
           node tests/gta-check.cjs
@@ -67,7 +67,7 @@ jobs:
           cmp new-year/index.html dist/new-year/index.html
           test -s dist/new-year/foggy-profile.svg
           cmp new-year/foggy-profile.svg dist/new-year/foggy-profile.svg
-          test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.3.0.json
+          test -s dist/downloads/FOGGYStreams_New_Year_2027_OBS_v1.4.0.json
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
