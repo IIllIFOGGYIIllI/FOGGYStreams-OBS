@@ -168,3 +168,8 @@ Replaces every synthesized whistle, boom and crackle with a four-minute edited e
 ## New Year v1.3.0 — Individual recorded fireworks
 
 Uses isolated CC0 Freesound recordings (Rudmer_Rotteveel, LukaCafuka and j1987) instead of synthetic effects or a continuous event recording. The staging script retrieves public preview audio, verifies short durations, derives transient offsets, normalizes peaks and packages the samples. The browser aligns recorded bursts with the deterministic visual timeline, varies recordings by shell type, pans them, and adds recorded crackle tails. No old crowd/music recording or synthetic sound plays as fallback: an incomplete required sample bank stays silent. Source preview quality has not been auditioned; test the individual effects and full rehearsal in OBS before use.
+
+
+## New Year v1.4.0 — Final audio variety and readiness
+
+Expands the sample bank with three more CC0 isolated bursts by Rudmer_Rotteveel (336005, 336004, 336010), a single explosion by vialgames (736641), and pop/crackle by el_boss (588198). Each available recording can be auditioned individually; the selector reports deployed sample count. Deterministic no-repeat selection within compatible pools, subtle playback-rate and gain variation, rate-aware transient timing, and density-aware mixing reduce repetition without synthetic effects. The required core sample bank must be available or deployment fails, preserving the previous live version. The four-minute visual sequence, local midnight target, silent compact timer and 45% default volume remain unchanged. Use the existing OBS collection, copy the new full-screen source URL, enable mixer routing, and test before midnight. Audio quality remains subject to listening in OBS.
