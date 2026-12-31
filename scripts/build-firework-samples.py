@@ -8,10 +8,15 @@ SOURCES = [
  ("burst2",336006,4921277,"Rudmer_Rotteveel",None),
  ("echo",336009,4921277,"Rudmer_Rotteveel",3.485),
  ("crackle",750682,16236894,"LukaCafuka",1.674),
- ("tail",140711,None,"j1987",1.052),
+ ("tail",140711,367313,"j1987",1.052),
+ ("burst3",336005,4921277,"Rudmer_Rotteveel",1.016),
+ ("burst4",336004,4921277,"Rudmer_Rotteveel",.960),
+ ("burst5",336010,4921277,"Rudmer_Rotteveel",1.394),
+ ("echo2",736641,None,"vialgames",6.607),
+ ("crackle2",588198,None,"el_boss",2.714),
 ]
 def get(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"FOGGYStreams-OBS/1.3 (CC0 sound effects)"})
+    req=urllib.request.Request(url,headers={"User-Agent":"FOGGYStreams-OBS/1.4 (CC0 sound effects)"})
     with urllib.request.urlopen(req,timeout=15) as r:
         return r.read(3_000_000)
 def fetch(sid,uid,author):
@@ -61,7 +66,6 @@ with tempfile.TemporaryDirectory() as temp:
         except Exception as e:
             print(f"::warning::Sample {name} unavailable: {e}")
     if not {"rocket","burst1","echo","crackle"}<=manifest.keys():
-        print("::warning::Isolated sample bank incomplete; no unverified replacement audio will be played.")
-        manifest={}
+        raise RuntimeError("Required sample bank incomplete; preserve previous deployed pack rather than publishing a silent replacement.")
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
 print(f"Isolated sample bank: {len(manifest)} verified recordings")
