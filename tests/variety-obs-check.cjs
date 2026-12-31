@@ -30,7 +30,7 @@ assert.equal(plan.rows.length,1);assert.equal(plan.rows[0].scene,"gameplay");ass
 const nyHTML=fs.readFileSync(path.join(root,"new-year/index.html"),"utf8"),nyJS=nyHTML.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(nyJS);const clock=vm.runInNewContext(nyJS.slice(nyJS.indexOf("const EVENT_YEAR"),nyJS.indexOf("const params="))+"\n;({midnightTarget,yearTime})");
 const target=clock.midnightTarget();assert.equal(target,new Date(2027,0,1,0,0,0,0).getTime());assert.equal(clock.yearTime(target-1000,target).text,"00:00:01");assert.equal(clock.yearTime(target,target).done,true);assert.equal(clock.yearTime(target+86400000,target).done,true);assert.equal(clock.yearTime(target-3600000,target).text,"01:00:00");
-const ny=JSON.parse(fs.readFileSync(path.join(root,"downloads/FOGGYStreams_New_Year_2027_OBS_v1.3.0.json"),"utf8"));assert.equal(ny.scene_order.length,2);assert.equal(ny.sources.length,4);const nyRefs=new Map(ny.sources.map(s=>[s.uuid,s]));assert.equal(nyRefs.size,4);for(const s of ny.sources){assert(!refs.has(s.uuid));if(s.id==="browser_source"){const u=new URL(s.settings.url);assert.equal(u.pathname,"/FOGGYStreams-OBS/new-year/index.html");assert(["countdown","compact"].includes(u.searchParams.get("scene")));assert.equal(u.searchParams.has("demo"),false);assert.equal(s.settings.width,1920);assert.equal(s.settings.height,1080)}else{assert.equal(nyRefs.get(s.settings.items[0].source_uuid).name,s.settings.items[0].name)}}
+const ny=JSON.parse(fs.readFileSync(path.join(root,"downloads/FOGGYStreams_New_Year_2027_OBS_v1.4.0.json"),"utf8"));assert.equal(ny.scene_order.length,2);assert.equal(ny.sources.length,4);const nyRefs=new Map(ny.sources.map(s=>[s.uuid,s]));assert.equal(nyRefs.size,4);for(const s of ny.sources){assert(!refs.has(s.uuid));if(s.id==="browser_source"){const u=new URL(s.settings.url);assert.equal(u.pathname,"/FOGGYStreams-OBS/new-year/index.html");assert(["countdown","compact"].includes(u.searchParams.get("scene")));assert.equal(u.searchParams.has("demo"),false);assert.equal(s.settings.width,1920);assert.equal(s.settings.height,1080)}else{assert.equal(nyRefs.get(s.settings.items[0].source_uuid).name,s.settings.items[0].name)}}
 console.log("Independent New Year pack, local countdown and Variety separation tests passed");
 
 // Choreography and finite particle paths; exercise every chapter on a mock canvas.
@@ -42,11 +42,15 @@ let strokes=0;const ctx={clearRect(){},beginPath(){},moveTo(x,y){assert(Number.i
 const show=engine.makeFireworks({width:1280,height:720,getContext:()=>ctx});for(const t of [.2,26,66,108,150,192,238.5,241]){const before=strokes;show.paint(t);assert(strokes>before)}const before=strokes;show.paint(245);assert.equal(strokes,before);
 assert(nyHTML.includes('id="yearHeadline">NEW YEAR’S EVE'));assert(nyHTML.includes('id="showTitle" hidden'));assert(nyHTML.includes('foggy-profile.svg'));const logo=fs.readFileSync(path.join(root,"new-year/foggy-profile.svg"),"utf8");const raw=Buffer.from(logo.match(/data:image\/webp;base64,([^"]+)/)[1],"base64");assert.equal(raw.length,2268);assert.equal(raw.toString("ascii",0,4),"RIFF");assert.equal(raw.toString("ascii",8,12),"WEBP");console.log("Four-minute fireworks choreography, countdown branding and profile asset checks passed");
 
-// Individual real sample cues are aligned to each measured transient.
+// Real recorded fireworks variety, rate-aware transient alignment and fallback coverage.
 const audioAPI=vm.runInNewContext(nyJS.slice(nyJS.indexOf("const SHOW_DURATION"),nyJS.indexOf("function buildHarbour"))+"\n;({isolatedCues,buildShow,makeSoundEngine})");
-const bank=Object.fromEntries(["rocket","burst1","burst2","echo","crackle","tail"].map((k,i)=>[k,{peak:i===0?1.2:.14}]));
-const soundCues=audioAPI.isolatedCues(audioAPI.buildShow(),bank);
-assert(soundCues.length>474);assert.equal(new Set(soundCues.map(c=>c.key)).size,6);
-for(const c of soundCues){assert(c.start>=0);assert(c.offset>=0);assert(Math.abs(c.start+bank[c.key].peak-c.offset-c.burst)<.0001)}
+const bank=Object.fromEntries(["rocket","burst1","burst2","burst3","burst4","burst5","echo","echo2","crackle","crackle2","tail"].map((k,i)=>[k,{peak:i===0?1.175:.12}]));
+const soundEvents=audioAPI.buildShow(),soundCues=audioAPI.isolatedCues(soundEvents,bank);
+assert(soundCues.length>474);assert.equal(new Set(soundCues.map(c=>c.key)).size,11);
+const mainSounds=soundCues.filter(c=>soundEvents.some(e=>Math.abs(e.t-c.burst)<1e-8)).sort((a,b)=>a.burst-b.burst);
+assert.equal(mainSounds.length,soundEvents.length);
+for(let i=1;i<mainSounds.length;i++)if(mainSounds[i].key!=="rocket")assert.notEqual(mainSounds[i].key,mainSounds[i-1].key);
+for(const c of soundCues){assert(c.start>=0);assert(c.offset>=0);assert(Number.isFinite(c.level));assert(c.rate>=.9&&c.rate<=1.1);assert(Math.abs(c.start+(bank[c.key].peak-c.offset)/c.rate-c.burst)<.0001)}
+const coreBank=Object.fromEntries(["rocket","burst1","echo","crackle"].map(k=>[k,bank[k]]));assert(audioAPI.isolatedCues(soundEvents,coreBank).every(c=>coreBank[c.key]&&Number.isFinite(c.level)));
 assert.equal(audioAPI.makeSoundEngine({enabled:false}),null);assert(!/createOscillator|makeNoise|fireworks-display-v1.2.1/.test(nyJS));assert(nyHTML.includes("Rudmer_Rotteveel")&&nyHTML.includes("CC0"));
-for(const s of ny.sources.filter(s=>s.id==="browser_source")){const u=new URL(s.settings.url);assert.equal(s.settings.reroute_audio,u.searchParams.get("scene")==="countdown");if(s.settings.reroute_audio){assert.equal(u.searchParams.get("sound"),"1");assert.equal(u.searchParams.get("volume"),"45")}}console.log("Isolated sample timing, no artificial fallback, and OBS mixer checks passed");
+for(const s of ny.sources.filter(s=>s.id==="browser_source")){const u=new URL(s.settings.url);assert.equal(s.settings.reroute_audio,u.searchParams.get("scene")==="countdown");if(s.settings.reroute_audio){assert.equal(u.searchParams.get("sound"),"1");assert.equal(u.searchParams.get("volume"),"45")}assert(!u.searchParams.has("demo"));assert.equal(u.searchParams.get("v"),"1.4.0")}console.log("Expanded recorded sound bank, no-repeat burst selection, rate-aware transient sync and OBS audio checks passed");
