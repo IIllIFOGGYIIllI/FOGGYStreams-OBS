@@ -42,7 +42,7 @@ function tvGraphic(mode,s,frame,e){
   '<div class="tv-card-heading">'+compactBrand+'<small>'+e(event)+'</small><h1>'+e(title)+'</h1>'+belt+'</div>'+
   '<div class="tv-portraits '+(versus?"opposed ":"")+(grid?"multi-grid ":"")+'n'+Math.min(8,cnt)+'" style="--count:'+Math.max(1,Math.min(8,cnt))+'">'+people.slice(0,8).map((x,i)=>'<div class="tv-card-entrant" style="--entry-delay:'+(i*65)+'ms">'+person(x,(i<cnt/2?"left":"right")+(x.eliminated?" eliminated":""),match.title)+'</div>').join("")+'</div>'+
   (versus?'<div class="tv-versus">VS</div>':"")+
-  '<div class="tv-match-meta">'+e(detail)+'</div>'+
+  '<div class="tv-match-meta">'+e(nye?String(detail).replace(/New Year['’]s Eve Special/g,RL_NYD_LABEL):detail)+'</div>'+
   (sequence?'<div class="tv-rundown-progress"><b>MATCH '+String((sequence.matchIndex??sequence.index)+1).padStart(2,"0")+' / '+String(sequence.matchTotal??sequence.total).padStart(2,"0")+'</b><div>'+Array.from({length:sequence.total},(_,i)=>'<i class="'+(i<=sequence.index?"filled":"")+'"></i>').join("")+'</div><span>'+e(sequence.remaining?((status?status+" • ":"")+sequence.remaining+" Remaining"):status||L("Scheduled"))+'</span></div>':"")+
   '<div class="tv-card-wipe" aria-hidden="true"></div>'+end;
  };
